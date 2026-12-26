@@ -221,6 +221,118 @@ class Publish(unittest.TestCase):
                          dict(added=[],removed=[],modified=[]))
         self.assertFalse((self.src/'.git').exists())
 
+    def test_multilingual_profile(self):
+        self.assertEqual(self.config()['languages'], ['zh-CN', 'en'])
+        self.state = self.home / 'extra.json'
+        opts = ('init', '--source', self.src, '--scope', 'source', '--repo', REPO, '--visibility', 'private')
+        self.call(*opts, '--language', '../bad', rc=2)
+        self.call(*opts, '--language', 'ko', '--language', 'ja', '--language', 'ko')
+        self.assertEqual(self.check()['languages'], ['zh-CN', 'en', 'ko', 'ja'])
+        self.config(languages=['fr'])
+        self.assertEqual(self.check()['languages'], ['fr'])
+
+    def test_reuse_bound_to_recorded_baseline(self):
+        picture = self.tree / 'photo.png'
+        picture.write_bytes(b'\0demo')
+        first = self.commit()
+        report = self.check('--base', 'new', rc=3)
+        self.assertEqual(report['reused'], 0)
+        self.call('record', '--tree', self.tree, '--base', 'new', '--reviewed', report['fingerprint'],
+                  '--observed-repo', REPO, '--observed-visibility', 'public', '--observed', first)
+        (self.tree / 'news.md').write_text('fresh')
+        self.commit()
+        update = self.check('--base', first, rc=3)
+        self.assertEqual(update['reused'], 2)
+        full = self.check('--base', first, '--full', rc=3)
+        self.assertEqual(full['reused'], 0)
+        self.assertTrue(any('photo.png' in msg for msg in full['review']))
+        self.check('--base', first, '--reviewed', full['fingerprint'], rc=2)
+        self.assertFalse(any('photo.png' in msg for msg in update['review']))
+        self.assertEqual(update['delta']['added'], ['news.md'])
+        terms = self.home / 'terms.txt'
+        terms.write_text('示例', encoding='utf-8')
+        self.check('--base', first, '--terms', terms, rc=2)
+        last = self.config()['last']
+        last.pop('policy')
+        self.config(last=last)
+        self.assertEqual(self.check('--base', first, rc=3)['reused'], 0)
+        (self.tree / 'README.md').write_text(FAKE)
+        self.check('--base', first, rc=2)
+
+    def test_batch_history_and_removed_images(self):
+        if self.check()['gitleaks'] != ['completed']:
+            self.skipTest('requires Gitleaks for multi-commit history')
+        base = self.commit()
+        screenshot = self.tree / 'image.png'
+        screenshot.write_bytes(b'\0demo')
+        first = self.commit('Add example')
+        (self.tree / 'help.md').write_text('Guide')
+        second = self.commit('Document')
+        screenshot.unlink()
+        tip = self.commit('Remove example')
+        self.check('--base', base, rc=2)
+        opts = ['--base', base, '--linear']
+        result = self.check(*opts, rc=3)
+        self.assertEqual(result['history']['commits'], [first, second, tip])
+        self.assertEqual(len(result['history']['intermediate']), 1)
+        self.assertIn('image.png', ' '.join(result['review']))
+        self.check(*opts, '--reviewed', result['fingerprint'])
+        self.assertEqual(self.git('rev-parse', 'HEAD'), tip)
+        self.assertEqual(self.git('status', '--porcelain'), '')
+
+    def test_batch_history_secrets_and_banned_paths(self):
+        base = self.commit()
+        for name, value, cause in [('note.txt', FAKE, '凭据'), ('local.db', 'test', '禁发路径')]:
+            path = self.tree / name
+            path.write_text(value)
+            self.commit('Intermediate')
+            path.unlink()
+            tip = self.commit('Remove')
+            self.assertIn(cause, self.check('--linear', '--base', base, rc=2)['reason'])
+            base = tip
+        path = self.tree / 'intro.md'
+        path.write_text('Public')
+        self.commit(FAKE)
+        path.write_text('Other')
+        self.commit('Clean title')
+        self.assertIn('凭据', self.check('--linear', '--base', base, rc=2)['reason'])
+
+    def test_history_requires_scanner(self):
+        base = self.commit()
+        f = self.tree / 'changed.txt'
+        f.write_text('token = "'+'glpat-'+'bY2FR5kg8Rt21UxqS2p4'+'"')
+        self.commit()
+        f.write_text('ok')
+        self.commit()
+        self.assertIn('Gitleaks', self.check('--linear', '--base', base, rc=2)['reason'])
+
+    def test_history_rejects_unrelated_base_and_merge(self):
+        base = self.commit()
+        self.git('checkout', '-qb', 'other')
+        (self.tree / 'other.txt').touch()
+        branch = self.commit()
+        self.git('checkout', '-q', 'main')
+        (self.tree / 'main.txt').touch()
+        self.commit()
+        self.check('--linear', '--base', branch, rc=2)
+        self.git('merge', '--no-ff', '-qm', 'Example merge', 'other')
+        self.check('--linear', '--base', base, rc=2)
+
+    def test_archive_case_conflicts_fail_closed(self):
+        folder = self.home / 'assets'
+        folder.mkdir()
+        args = ['--assets', folder]
+        for ext, prefix in [('zip', 'res/'), ('apk', 'assets/'), ('apk', 'res/')]:
+            f = folder / ('app.' + ext)
+            with zipfile.ZipFile(f, 'w') as z:
+                z.writestr('AndroidManifest.xml', b'\0manifest')
+                z.writestr('resources.arsc', b'\0resources')
+                z.writestr(prefix + 'aB.png', b'\0image')
+                z.writestr(prefix + 'ab.png', b'\0image')
+            self.check(*args, rc=2)
+            self.check(*args, '--android-tools', self.src, rc=2)
+            f.unlink()
+
     def test_scanner(self):
         if self.check()['gitleaks'] == ['completed']:
             self.assertEqual(self.check('--require-scanner')['gitleaks'],['completed'])

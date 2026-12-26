@@ -11,7 +11,7 @@ import sys
 import tempfile
 import zipfile
 
-from guard import leaks, look, regular, require, safe_rel, scan, selected
+from guard import allowed, leaks, look, regular, require, safe_rel, scan, selected
 
 
 def sha(b):
@@ -53,6 +53,9 @@ def validate(profile, state):
         require(isinstance(profile[key], list), '文件清单应为数组')
         for s in profile[key]:
             safe_rel(s)
+    langs = profile.get('languages', [])
+    require(isinstance(langs, list) and all(isinstance(s, str) and s.strip() for s in langs),
+            'languages 应为语言列表')
     last = profile.get('last')
     if last:
         require(last['repo'] == profile['repo'] and last['visibility'] == profile['visibility']
@@ -65,37 +68,87 @@ def separate(root, src, state):
             and not state.is_relative_to(root), '候选目录必须与源项目、私有配置隔离')
 
 
-def git(root, *args):
+def git(root, *args, output=subprocess.PIPE):
     env = {k:v for k,v in os.environ.items() if not k.startswith('GIT_')}
     env.update(GIT_NO_REPLACE_OBJECTS='1', GIT_TERMINAL_PROMPT='0', GIT_NO_LAZY_FETCH='1',
                GIT_OPTIONAL_LOCKS='0')
     proc = subprocess.run(['git', '-C', str(root), '-c', 'core.fsmonitor=false', *args],
-                          env=env, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=120)
+                          env=env, stdout=output, stderr=subprocess.DEVNULL, timeout=120)
     require(proc.returncode == 0, '读取独立 Git 目录失败，请核对仓库及对象完整性')
     return proc.stdout
 
 
-def committed(tree, hashes, base, terms, review):
+def tree_index(tree, commit, product, terms, review):
+    tracked, seen = {}, set()
+    refs = git(tree, 'ls-tree', '-rz', '--full-tree', commit).split(b'\0')
+    for line in filter(None, refs):
+        spec, path = line.split(b'\t', 1)
+        mode, kind, oid = spec.split()
+        require(kind == b'blob' and mode in (b'100644', b'100755'), '不自动发布子模块或链接')
+        key = safe_rel(path.decode())
+        look(key, '提交文件名', terms, review)
+        require(allowed(key) and key.casefold() not in seen, '提交包含禁发路径或大小写冲突')
+        seen.add(key.casefold())
+        tracked[key] = oid.decode()
+    if product:
+        product_files(tracked, review)
+    return tracked
+
+
+def product_files(files, review):
+    require(all(re.fullmatch(r'(?i)(?:.+\.(?:md|rst|jpg|jpeg|webp|png|gif|mp4|svg|txt)|LICENSE|NOTICE)', k)
+                for k in files), '仅发布产品时，公开树只允许展示文档、图片和视频')
+    review.add('确认展示素材和每个安装包都不含未授权源码')
+
+
+def check_history(tree, head, base, linear, tracked, product, terms, review, tools):
+    """Check the raw parent chain. A clean tip cannot hide deleted files or earlier messages."""
+    revisions = head if base == 'new' else base + '..' + head
+    commits = [head]
+    if linear and base != head:
+        commits = git(tree, 'rev-list', '--first-parent', '--reverse', revisions).decode().splitlines()
+        require(commits and commits[-1] == head, '目标基线与当前提交不在同一条历史中')
+    parent = base
+    checked = set(tracked.items())
+    intermediate = []
+    with tempfile.TemporaryDirectory() as scratch:
+        for commit in commits:
+            raw = git(tree, 'cat-file', 'commit', commit).decode()
+            parents = re.findall(r'^parent ([a-f0-9]+)$', raw.split('\n\n', 1)[0], re.M)
+            if head != base:
+                require(parents == ([] if parent == 'new' else [parent]),
+                        '不是直接后继提交。连续提交可用 --linear，合并或基线变化需单独核实')
+            parent = commit
+            look(raw, '提交身份、签名或提交说明', terms, review)
+            if commit == head:
+                continue
+            index = tree_index(tree, commit, product, terms, review)
+            for key, oid in index.items():
+                if (key, oid) in checked:
+                    continue
+                checked.add((key, oid))
+                directory = Path(scratch) / commit
+                target = directory / key
+                target.parent.mkdir(exist_ok=True, parents=True)
+                with target.open('xb') as stream:
+                    git(tree, 'cat-file', 'blob', oid, output=stream)
+                scan(directory, [key], terms, review, '中间提交/' + commit[:12] + '/', tools=tools)
+                intermediate.append([commit, key, oid])
+        if intermediate:
+            leaks(Path(scratch), True)
+    if len(commits) > 1:
+        leaks(tree, True, revisions)
+    return {'commits': commits, 'intermediate': intermediate}
+
+
+def committed(tree, hashes, base, terms, review, linear, product, tools):
     meta = tree / '.git'
     require(meta.is_dir(), '请在独立的发布仓库根目录核对')
     regular(meta)
     require(Path(git(tree, 'rev-parse', '--show-toplevel').decode().strip()).resolve() == tree,
             'Git 工作树与候选目录不一致')
     head = git(tree, 'rev-parse', '--verify', 'HEAD').decode().strip()
-    raw = git(tree, 'cat-file', 'commit', head).decode()
-    header = raw.split('\n\n', 1)[0]
-    parents = re.findall(r'^parent ([a-f0-9]+)$', header, re.M)
-    if head != base:
-        require(parents == ([] if base == 'new' else [base]),
-                '提交含额外历史或基线已变化，请从目标分支的新基线重新整理')
-    look(raw, '提交身份、签名或提交说明', terms, review)
-    refs = git(tree, 'ls-tree', '-rz', '--full-tree', head).split(b'\0')
-    tracked = {}
-    for line in filter(None, refs):
-        spec, path = line.split(b'\t', 1)
-        mode, kind, oid = spec.split()
-        require(kind == b'blob' and mode in (b'100644', b'100755'), '不自动发布子模块或链接')
-        tracked[safe_rel(path.decode())] = oid.decode()
+    tracked = tree_index(tree, head, product, terms, review)
     require(set(tracked) == set(hashes), '磁盘与提交的文件清单不同，含遗漏或额外文件')
     for key, oid in tracked.items():
         path = tree / key
@@ -108,7 +161,8 @@ def committed(tree, hashes, base, terms, review):
                 current.update(block)
         require(h.hexdigest() == oid and current.hexdigest() == hashes[key],
                 '内容与提交不同，检查未提交修改、过滤器或换行转换：' + key)
-    return head
+    history = check_history(tree, head, base, linear, tracked, product, terms, review, tools)
+    return head, history
 
 
 def run(a):
@@ -117,11 +171,14 @@ def run(a):
     state = state.resolve()
     if a.command == 'init':
         p = dict(format=1, repo=a.repo, visibility=a.visibility, scope=a.scope,
-                 source=str(a.source.resolve()), include=[], exclude=[], languages=[],
+                 source=str(a.source.resolve()), include=[], exclude=[],
+                 languages=list(dict.fromkeys(['zh-CN', 'en', *a.language])),
                  license=None, presentation={}, release={}, last=None)
+        require(all(re.fullmatch(r'[A-Za-z]{2,3}(?:-[a-zA-Z0-9]{2,8})*', lang) for lang in a.language),
+                '请使用语言代码，如 ko 或 ja')
         validate(p, state)
         private_file(state, encode(p))
-        return {'result': 'created', 'repo': p['repo'], 'next': '填写 include，初始为空，不自动选择文件'}
+        return {'result': 'created', 'repo': p['repo'], 'languages': p['languages'], 'next': '填写 include，初始为空，不自动选择文件'}
     require(regular(state).st_nlink == 1, '本地配置不能使用硬链接')
     original = state.read_bytes()
     p = json.loads(original.decode('utf-8-sig'))
@@ -176,28 +233,40 @@ def run(a):
         look(raw.decode('utf-8-sig'), '外发文案', terms, review)
         text_sha = sha(raw)
     files = selected(dst)
-    if p['scope'] == 'product':
-        require(all(re.fullmatch(r'(?i)(?:.+\.(?:md|rst|jpg|jpeg|webp|png|gif|mp4|svg|txt)|LICENSE|NOTICE)', k)
-                    for k in files), '仅发布产品时，公开树只允许展示文档、图片和视频')
-        review.add('确认展示素材和每个安装包都不含未授权源码')
-    hashes = scan(dst, files, terms, review)
-    attachments = scan(assets, selected(assets), terms, review, '附件/') if a.assets else {}
+    product = p['scope'] == 'product'
+    if product:
+        product_files(files, review)
+    tools = None
+    if a.android_tools:
+        tools = a.android_tools.resolve(strict=True)
+        regular(tools)
+        require(tools.is_dir() and all(not tools.is_relative_to(root) for root in roots + [src]),
+                '只允许使用待审核目录以外的可信 Android SDK')
+    require(not a.linear or a.base, '批量核验需要明确的提交基线')
+    last = p.get('last') or {}
+    previous = last.get('files', {})
+    # Only trust an already recorded baseline in the private profile. Rehash every file.
+    policy = sha(encode([sha(Path(__file__).read_bytes()),
+                         sha(Path(__file__).with_name('guard.py').read_bytes()), str(src)]))
+    reuse = previous if (not a.full and a.base and a.base == last.get('commit') and not terms
+                         and last.get('policy') == policy) else {}
+    hashes = scan(dst, files, terms, review, previous=reuse, tools=tools)
+    reused = sum(reuse.get(path) == digest for path, digest in hashes.items())
+    attachments = scan(assets, selected(assets), terms, review, '附件/', tools=tools) if a.assets else {}
     if attachments:
         require(all('/' not in name for name in attachments), '附件应放在同一层目录')
         review.add('核对所有下载文件、签名与内容')
-    head = None
+    head, history = None, None
     if a.base:
         require(a.base == 'new' or re.fullmatch('[0-9a-f]{40}(?:[0-9a-f]{24})?', a.base),
                 '基线应为完整提交号或 new')
         require(not (a.base == 'new' and p.get('last')), '已有发布记录，禁止重建根提交')
-        head = committed(dst, hashes, a.base, terms, review)
+        head, history = committed(dst, hashes, a.base, terms, review, a.linear, product, tools)
     scanners = [leaks(root, a.require_scanner) for root in roots]
     if 'unavailable' in scanners:
         review.add('未执行 Gitleaks，请检查风险并使用适用的补充扫描')
-    last = p.get('last') or {}
     if a.base and last and last['commit'] != a.base:
         review.add('远端基线与上次记录不一致，须核对他人的修改和冲突')
-    previous = last.get('files', {})
     diff = {'added': [k for k in files if k not in previous],
             'modified': [k for k in files if k in previous and hashes[k] != previous[k]],
             'removed': sorted(previous.keys() - hashes.keys())}
@@ -212,11 +281,12 @@ def run(a):
             require(old['commit'] == head and old['assets'] == attachments,
                     '同名发行版已有不同内容，不得改写已发布版本')
     manifest = dict(repo=p['repo'], visibility=p['visibility'], scope=p['scope'],
-                    commit=head, files=hashes)
-    fingerprint = sha(encode([manifest, a.base, a.tag, attachments, text_sha, scanners, sorted(review),
+                    commit=head, files=hashes, policy=policy if not terms else None)
+    fingerprint = sha(encode([manifest, history, a.linear, a.full, a.base, a.tag, attachments, text_sha, scanners, sorted(review),
                               sha(encode(terms)), sha(original)]))
     report = dict(repo=p['repo'], visibility=p['visibility'], scope=p['scope'], commit=head,
-                  delta=diff, assets=attachments, review=sorted(review), gitleaks=scanners,
+                  languages=p.get('languages') or ['zh-CN', 'en'], delta=diff, history=history,
+                  reused=reused, assets=attachments, review=sorted(review), gitleaks=scanners,
                   fingerprint=fingerprint, tag=a.tag, text_sha256=text_sha)
     if a.reviewed:
         require(head and a.reviewed == fingerprint, '内容、提交、配置或检查结果已改变，重新检查')
@@ -246,6 +316,7 @@ def main():
         sub.add_argument('--state', type=Path, required=True)
         if name == 'init':
             sub.add_argument('--source', type=Path, required=True)
+            sub.add_argument('--language', action='append', default=[], help='在简体中文、英文外增加语言，可重复使用')
             sub.add_argument('--repo', required=True)
             sub.add_argument('--visibility', choices=['public', 'private'], required=True)
             sub.add_argument('--scope', choices=['source', 'product'], required=True)
@@ -254,6 +325,9 @@ def main():
         if name == 'export':
             continue
         sub.add_argument('--base', required=name == 'record')
+        sub.add_argument('--full', action='store_true', help='不复用上次已核验文件的内容检查')
+        sub.add_argument('--linear', action='store_true', help='逐笔核验同一基线上的连续提交，拒绝合并历史')
+        sub.add_argument('--android-tools', type=Path, help='可信 Android SDK Build Tools 目录，仅用于 APK 资源大小写冲突')
         sub.add_argument('--assets', type=Path)
         sub.add_argument('--text', type=Path, help='外发文案的独立 UTF-8 草稿')
         sub.add_argument('--terms', type=Path)
