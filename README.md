@@ -1,14 +1,33 @@
-# GitHub 项目发布 · github-publish
+<p align="center"><img src="docs/logo.svg" alt="" width="68"></p>
 
-简体中文 · [English](README.en.md)
+<h1 align="center">GitHub 项目发布</h1>
 
-一个 Codex 技能，帮你检查待公开的文件、同步变更，并验证 GitHub 上的实际结果。日常更新沿用现有仓库和发布副本。体验站和正式发版按需处理。
+<p align="center">用 Codex 在本地检查待上传的文件，确认发布范围后同步到 GitHub，再逐项核对。</p>
 
-**第一次用，建议先试一句话**
+<p align="center">
+  <a href="#安装到-codex"><img alt="Codex Skill" src="https://img.shields.io/badge/Codex-Skill-156f68"></a>
+  <a href="skills/github-publish/references/local.md"><img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-24649b"></a>
+  <a href="skills/github-publish/references/github.md"><img alt="Git" src="https://img.shields.io/badge/Git-required-91452c"></a>
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-555c82"></a>
+</p>
 
-> 请用 $github-publish 只在本地预览本项目。只选 README.md 和我指定的源文件，列出要上传的文件、排除项和需要我核实的风险。不要创建仓库或上传任何内容。
+<p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
 
-本地预览会生成独立副本。只想先看已有仓库的情况时，可以说「只读检查 GitHub 上的发布情况，核对源码、版本和下载入口，不改任何内容」。
+<p align="center"><strong><a href="#安装到-codex">安装技能</a></strong> · <a href="#本地预览">本地预览</a> · <a href="skills/github-publish/SKILL.md">查看发布流程</a> · <a href="https://github.com/iamh90/github-publish-skill/issues">反馈问题</a></p>
+
+![只选 README.md，导出本地副本后预览，未上传任何文件。](docs/preview.svg)
+
+<p align="center">本地预览不会创建远端仓库，也不会上传文件。</p>
+
+## 本地预览
+
+安装后，在 Codex 中试试这句话。
+
+> 用 $github-publish 在本地预览当前项目，只选 README.md。列出准备上传的文件和风险，不要建仓或上传。
+
+在只选中一份 README.md 的示例里，导出结果为 `local-copy-only`，文件数为 1。接着运行不带提交基线的检查，结果为 `preview-only`。这两个结果都只描述本地操作，仍需核对实际内容和授权范围。
+
+如果只想看线上现状，可以说「只读检查 GitHub 上的发布情况，核对源码、版本和下载入口，不改任何内容」。
 
 ## 安装到 Codex
 
@@ -32,9 +51,13 @@ $skill-installer 请从 https://github.com/iamh90/github-publish-skill/tree/main
 | [整理项目首页](skills/github-publish/references/showcase.md) | 默认提供中英文说明，按需增加其他语言。核对安装步骤、素材与链接 |
 | [发布版本](skills/github-publish/references/release.md) | 检查版本、发行说明、标签对应的提交和附件摘要，发布后复核下载物 |
 
-如果产品有图形界面，技能会检查 README 中的截图。缺图或旧图与当前界面不符时，会[建议展示哪些页面](skills/github-publish/references/showcase.md#截图建议)，并说明理由。未经授权不会截图或上传，也不会因此暂停同步。
-
 Python 脚本只处理本地文件和 Git 对象。实际创建仓库、推送或发版需要单独授权，由有权限的 GitHub 连接或 Git 完成。
+
+### 项目首页怎么排
+
+默认参考[多端尺寸预览](https://github.com/iamh90/device-preview/blob/main/README.zh-CN.md)的[展示顺序](skills/github-publish/references/showcase.md#仓库首页)。先用项目标识、一句用途和可核实的徽章介绍产品，再放语言切换、下载或安装入口和实际示例。
+
+有界面的产品优先建议短演示和可放大的静态截图。截图缺失或过时时，会[建议具体页面](skills/github-publish/references/showcase.md#截图建议)并说明理由。未经授权不会截图或上传，提醒也不会阻塞同步。技能和命令行工具则展示可以照做的输入和结果。
 
 ## 常用请求
 
@@ -42,7 +65,7 @@ Python 脚本只处理本地文件和 Git 对象。实际创建仓库、推送�
 
 > 用 $github-publish 整理项目介绍。在中文、英文基础上增加韩文，先在本地给我看。
 
-首次发布或整理介绍时，默认准备简体中文和英文，保留已有语言及入口。新配置可用 `--language ko` 等参数增加语言。翻译由 Codex 处理，脚本只记录选择。仅同步指定文件不会改写其他文档。
+首次发布或整理介绍时，默认准备简体中文和英文，保留已有语言及入口。新配置可用 `--language ko` 等参数增加语言。翻译由 Codex 处理，脚本只记录选择。仅同步指定文件时保留其他文档。
 
 ## 验证脚本
 
@@ -54,8 +77,6 @@ python -B -m unittest discover -s skills/github-publish/tests -v
 ```
 
 帮助页列出 `init`、`export`、`check`、`record` 四个命令。测试使用虚构内容、临时目录和本地 Git 仓库，不向 GitHub 推送。运行环境需要允许创建硬链接和本地 Git 传输。
-
-例如，按[本地核对步骤](skills/github-publish/references/local.md)只导出一个 README.md 时，导出结果包含 `"files": 1` 和 `"result": "local-copy-only"`。不给检查命令传入提交基线时，结果是 `preview-only`。
 
 | 检查结果 | 下一步 |
 | --- | --- |
