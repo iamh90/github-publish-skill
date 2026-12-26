@@ -29,6 +29,20 @@
 
 如果只想看线上现状，可以说「只读检查 GitHub 上的发布情况，核对源码、版本和下载入口，不改任何内容」。
 
+## 什么时候需要发布技能
+
+**只同步已经审核的提交，直接用 Git 更省事。** 第一次公开私人项目中的部分文件时，可以让 Codex 帮你整理、检查和发布。
+
+| 直接用 Git | Git + [发布技能](skills/github-publish/SKILL.md) |
+| --- | --- |
+| 建新仓库，逐项暂存文件 | 按清单导出文件，不带入原提交历史 |
+| 查看[暂存差异](https://git-scm.com/docs/git-diff/zh_HANS-CN)，可另配扫描器 | 用内置规则检查敏感内容，Gitleaks 可用时自动运行 |
+| 自行编写和翻译 README | 默认起草中英文说明，核对示例和链接 |
+| 指定提交和分支后[推送](https://git-scm.com/docs/git-push/zh_HANS-CN) | 复查内容与已审版本是否一致，获授权后推送 |
+| 比对[远端提交](https://git-scm.com/docs/git-ls-remote/zh_HANS-CN)，查看首页 | 核对提交、文件和首页，确认后登记 |
+
+已有 [Git 钩子](https://git-scm.com/book/zh/v2/自定义-Git-Git-钩子)或自动化流程时，部分检查可能已经覆盖。两种方式都需要你判断哪些内容可以公开。
+
 ## 安装到 Codex
 
 先阅读 [技能说明](skills/github-publish/SKILL.md) 和 [本地检查方法](skills/github-publish/references/local.md)。在提供 [技能安装器](https://github.com/openai/skills/blob/main/skills/.system/skill-installer/SKILL.md) 的 Codex 中输入
@@ -59,7 +73,11 @@ Python 脚本只处理本地文件和 Git 对象。实际创建仓库、推送�
 
 有界面的产品优先建议短演示和可放大的静态截图。截图缺失或过时时，会[建议具体页面](skills/github-publish/references/showcase.md#截图建议)并说明理由。未经授权不会截图或上传，提醒也不会阻塞同步。技能和命令行工具则展示可以照做的输入和结果。
 
+整理首页时，可以按需加入[同类工具对比](skills/github-publish/references/showcase.md#同类工具对比)，说明各自适合什么场景。日常同步不会自动添加。
+
 ## 常用请求
+
+> 用 $github-publish 为 README 比较本项目和常用替代工具。用同一个任务说明各自适合谁，附上依据，只给我看草稿。
 
 > 用 $github-publish 把这次修改同步到已有仓库，按实际用途分组提交，不发新版。
 

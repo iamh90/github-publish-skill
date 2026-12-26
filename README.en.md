@@ -29,6 +29,20 @@ With just README.md selected, the export reports `local-copy-only` and a file co
 
 For a read-only check, ask Codex to inspect the existing GitHub repository, versions and download links without changing anything.
 
+## When to use the skill
+
+**For a reviewed commit, pushing directly with Git is simpler.** If you want to publish part of a private project for the first time, here’s how Codex can help.
+
+| Git alone | Git + [skill](skills/github-publish/SKILL.md) |
+| --- | --- |
+| Start a clean repo and stage each file | Export selected files without private history |
+| Review the [staged diff](https://git-scm.com/docs/git-diff) and add a scanner if needed | Run built-in checks and use Gitleaks when available |
+| Write and translate the README | Draft Chinese and English READMEs and check examples and links |
+| [Push](https://git-scm.com/docs/git-push) a chosen commit to a branch | Verify the reviewed content is unchanged and push with approval |
+| Compare [remote commit IDs](https://git-scm.com/docs/git-ls-remote) and open the README | Check the commit, files and README before recording the result |
+
+Existing [Git hooks](https://git-scm.com/docs/githooks) or automation may already cover some checks. In both workflows, you decide what is safe to share.
+
 ## Install in Codex
 
 Review the [skill instructions](skills/github-publish/SKILL.md) and [local checks](skills/github-publish/references/local.md) first. These internal instructions are in Chinese. In Codex with the [skill installer](https://github.com/openai/skills/blob/main/skills/.system/skill-installer/SKILL.md), ask
@@ -59,7 +73,11 @@ The [default layout](skills/github-publish/references/showcase.md#仓库首页) 
 
 For graphical apps, the skill recommends a short demo with still images. If screenshots are missing or outdated, it [suggests specific screens](skills/github-publish/references/showcase.md#截图建议) and explains why. Suggestions never block a sync. Capturing and publishing images each require authorization. For skills and command-line tools, show a reproducible input and its output.
 
+Add a [tool comparison](skills/github-publish/references/showcase.md#同类工具对比) when it helps readers choose. A routine file sync leaves it alone.
+
 ## Example requests
+
+> Use $github-publish to draft a README comparison with a common alternative. Compare the same task, cite sources and explain when to use each tool. Show me the draft only.
 
 > Use $github-publish to sync this change to the existing repository. Group related changes into commits. Do not publish a release.
 
