@@ -71,6 +71,8 @@ Python 脚本只处理本地文件和 Git 对象。实际创建仓库、推送�
 
 默认参考[多端尺寸预览](https://github.com/iamh90/device-preview/blob/main/README.zh-CN.md)的[展示顺序](skills/github-publish/references/showcase.md#仓库首页)。先用项目标识、一句用途和可核实的徽章介绍产品，再放语言切换、下载或安装入口和实际示例。
 
+首次公开发布或整理首页时，适合在浏览器中试用的项目默认在各语言首页提供[在线体验入口](skills/github-publish/references/showcase.md#在线体验)。先以访客身份试用，再放链接。新建或部署体验站需要相应授权。
+
 有界面的产品优先建议短演示和可放大的静态截图。截图缺失或过时时，会[建议具体页面](skills/github-publish/references/showcase.md#截图建议)并说明理由。未经授权不会截图或上传，提醒也不会阻塞同步。技能和命令行工具则展示可以照做的输入和结果。
 
 整理首页时，可以按需加入[同类工具对比](skills/github-publish/references/showcase.md#同类工具对比)，说明各自适合什么场景。日常同步不会自动添加。

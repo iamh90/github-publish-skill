@@ -71,6 +71,8 @@ The Python scripts work locally. Creating repositories, pushing changes or publi
 
 The [default layout](skills/github-publish/references/showcase.md#仓库首页) follows [Device Preview](https://github.com/iamh90/device-preview). A project mark, a short description and verified badges lead into language links, a download or installation link and a working example.
 
+When publishing a public project for the first time or updating its overview, the skill adds a [live demo link](skills/github-publish/references/showcase.md#在线体验) to each README by default if visitors can try a core feature in a browser. It verifies the demo as a visitor before linking. Building or deploying a demo requires authorization.
+
 For graphical apps, the skill recommends a short demo with still images. If screenshots are missing or outdated, it [suggests specific screens](skills/github-publish/references/showcase.md#截图建议) and explains why. Suggestions never block a sync. Capturing and publishing images each require authorization. For skills and command-line tools, show a reproducible input and its output.
 
 Add a [tool comparison](skills/github-publish/references/showcase.md#同类工具对比) when it helps readers choose. A routine file sync leaves it alone.
