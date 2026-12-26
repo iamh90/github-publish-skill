@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 174" width="860" height="174" role="img" aria-label="README.md to local copy to preview only">
+  <rect width="860" height="174" rx="14" fill="#10283c"/>
+  <g fill="none" stroke="#7194ac" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+    <path d="M210 62h134m-9-8 9 8-9 8M516 62h134m-9-8 9 8-9 8"/>
+  </g>
+  <g fill="none" stroke="#c7e5fc" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M112 38h21l13 13v31a4 4 0 0 1-4 4h-30a4 4 0 0 1-4-4V42a4 4 0 0 1 4-4Zm20 1v13h13m-27 12h18m-18 10h12"/>
+    <path d="M409 43h14l6 7h22a5 5 0 0 1 5 5v22a5 5 0 0 1-5 5h-42a5 5 0 0 1-5-5V48a5 5 0 0 1 5-5Zm-4 16h50"/>
+    <path stroke="#65e1c0" d="M733 36c7 5 15 7 22 8v15c0 12-7 22-22 29-15-7-22-17-22-29V44c7-1 15-3 22-8Zm-11 25 8 8 15-17"/>
+  </g>
+  <g font-family="Consolas, 'Liberation Mono', monospace" font-size="22" text-anchor="middle" fill="#f2fbff">
+    <text x="127" y="130">README.md</text>
+    <text x="430" y="130">local-copy-only</text>
+    <text x="733" y="130" fill="#75efcd">preview-only</text>
+  </g>
+</svg>
