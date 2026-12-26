@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · English
 
-One Codex skill for checking files before sharing, syncing changes and verifying what reached GitHub. Routine updates reuse an existing repository and clean publishing copy. Documentation, screenshots, live demos and releases are handled on request.
+One Codex skill for checking files before sharing, syncing changes and verifying what reached GitHub. Routine updates reuse an existing repository and clean publishing copy. Live demos and releases are handled on request.
 
 **Try a local preview first**
 
@@ -31,6 +31,8 @@ The scripts use Python 3.10+ and Git. Install [Gitleaks from a trusted release](
 | [Sync changes](skills/github-publish/references/github.md) | Compare with the actual branch, reuse verified checks, flag deletions and conflicting changes. |
 | [Prepare documentation](skills/github-publish/references/showcase.md) | Provide Chinese and English by default. Verify setup instructions, media and links. |
 | [Publish a release](skills/github-publish/references/release.md) | Review versions, notes, tag targets and attachments, then verify downloads. |
+
+For products with a graphical interface, the skill checks the README for missing or outdated screenshots. It [suggests which screens to show](skills/github-publish/references/showcase.md#截图建议) and explains why. The suggestion never blocks a sync. Capturing and publishing images each require authorization.
 
 The Python scripts work locally. Creating repositories, pushing changes or publishing releases requires authorization and a suitable GitHub connection or Git.
 

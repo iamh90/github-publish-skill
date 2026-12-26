@@ -2,7 +2,7 @@
 
 简体中文 · [English](README.en.md)
 
-一个 Codex 技能，帮你检查待公开的文件、同步变更，并验证 GitHub 上的实际结果。日常更新沿用现有仓库和发布副本。项目介绍、截图、体验站和正式发版按需处理。
+一个 Codex 技能，帮你检查待公开的文件、同步变更，并验证 GitHub 上的实际结果。日常更新沿用现有仓库和发布副本。体验站和正式发版按需处理。
 
 **第一次用，建议先试一句话**
 
@@ -31,6 +31,8 @@ $skill-installer 请从 https://github.com/iamh90/github-publish-skill/tree/main
 | [同步改动](skills/github-publish/references/github.md) | 核对实际分支与改动，复用已审文件的检查结果，提醒误删和远端冲突 |
 | [整理项目首页](skills/github-publish/references/showcase.md) | 默认提供中英文说明，按需增加其他语言。核对安装步骤、素材与链接 |
 | [发布版本](skills/github-publish/references/release.md) | 检查版本、发行说明、标签对应的提交和附件摘要，发布后复核下载物 |
+
+如果产品有图形界面，技能会检查 README 中的截图。缺图或旧图与当前界面不符时，会[建议展示哪些页面](skills/github-publish/references/showcase.md#截图建议)，并说明理由。未经授权不会截图或上传，也不会因此暂停同步。
 
 Python 脚本只处理本地文件和 Git 对象。实际创建仓库、推送或发版需要单独授权，由有权限的 GitHub 连接或 Git 完成。
 
