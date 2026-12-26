@@ -1,14 +1,33 @@
-# GitHub project publishing · github-publish
+<p align="center"><img src="docs/logo.svg" alt="" width="68"></p>
 
-[简体中文](README.md) · English
+<h1 align="center">GitHub Publish</h1>
 
-One Codex skill for checking files before sharing, syncing changes and verifying what reached GitHub. Routine updates reuse an existing repository and clean publishing copy. Live demos and releases are handled on request.
+<p align="center">Check files locally with Codex, publish what you approve and verify what reached GitHub.</p>
 
-**Try a local preview first**
+<p align="center">
+  <a href="#install-in-codex"><img alt="Codex Skill" src="https://img.shields.io/badge/Codex-Skill-156f68"></a>
+  <a href="skills/github-publish/references/local.md"><img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-24649b"></a>
+  <a href="skills/github-publish/references/github.md"><img alt="Git" src="https://img.shields.io/badge/Git-required-91452c"></a>
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-555c82"></a>
+</p>
 
-> Use $github-publish to preview this project locally. Include only README.md and the source files I specify. Show me the proposed files, exclusions and unresolved risks. Do not create a repository or upload anything.
+<p align="center"><a href="README.md">简体中文</a> · <strong>English</strong></p>
 
-A local preview creates a separate copy. For a read-only check, ask Codex to inspect the existing GitHub repository, versions and download links without changing anything.
+<p align="center"><strong><a href="#install-in-codex">Install</a></strong> · <a href="#local-preview">Local&nbsp;preview</a> · <a href="skills/github-publish/SKILL.md">How&nbsp;it&nbsp;works</a> · <a href="https://github.com/iamh90/github-publish-skill/issues">Issues</a></p>
+
+![Export only README.md to a local copy and preview the files without uploading.](docs/preview.svg)
+
+<p align="center">Local previews never create a remote repository or upload files.</p>
+
+## Local preview
+
+After installation, try this in Codex.
+
+> Use $github-publish to preview the current project locally. Include only README.md. List the files and risks. Do not create a repository or upload anything.
+
+With just README.md selected, the export reports `local-copy-only` and a file count of 1. Checking this copy without a commit baseline returns `preview-only`. Both results describe local operations. Review the files and scope before publishing.
+
+For a read-only check, ask Codex to inspect the existing GitHub repository, versions and download links without changing anything.
 
 ## Install in Codex
 
@@ -32,9 +51,13 @@ The scripts use Python 3.10+ and Git. Install [Gitleaks from a trusted release](
 | [Prepare documentation](skills/github-publish/references/showcase.md) | Provide Chinese and English by default. Verify setup instructions, media and links. |
 | [Publish a release](skills/github-publish/references/release.md) | Review versions, notes, tag targets and attachments, then verify downloads. |
 
-For products with a graphical interface, the skill checks the README for missing or outdated screenshots. It [suggests which screens to show](skills/github-publish/references/showcase.md#截图建议) and explains why. The suggestion never blocks a sync. Capturing and publishing images each require authorization.
-
 The Python scripts work locally. Creating repositories, pushing changes or publishing releases requires authorization and a suitable GitHub connection or Git.
+
+### How the README is organized
+
+The [default layout](skills/github-publish/references/showcase.md#仓库首页) follows [Device Preview](https://github.com/iamh90/device-preview). A project mark, a short description and verified badges lead into language links, a download or installation link and a working example.
+
+For graphical apps, the skill recommends a short demo with still images. If screenshots are missing or outdated, it [suggests specific screens](skills/github-publish/references/showcase.md#截图建议) and explains why. Suggestions never block a sync. Capturing and publishing images each require authorization. For skills and command-line tools, show a reproducible input and its output.
 
 ## Example requests
 
@@ -54,8 +77,6 @@ python -B -m unittest discover -s skills/github-publish/tests -v
 ```
 
 The commands are `init`, `export`, `check` and `record`. Tests use synthetic data and temporary local Git repositories. They require support for hard links and local Git transport. No test pushes to GitHub.
-
-Following the [local checks](skills/github-publish/references/local.md) with only README.md selected produces `"files": 1` and `"result": "local-copy-only"`. Checking without a commit baseline yields `preview-only`.
 
 | Result | Meaning |
 | --- | --- |
