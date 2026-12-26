@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.env
+.env.*
+*.log
+*.key
+*.pem
+.private/
+.publish-private*/
+project.json
+terms.txt
+.DS_Store
+Thumbs.db
