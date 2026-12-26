@@ -1,6 +1,8 @@
 # GitHub 项目发布 · github-publish
 
-给使用 Codex 发布项目的人。你可以先检查本地目录里有哪些文件适合公开，再单独决定是否同步源码、上传安装包或发布新版本。
+简体中文 · [English](README.en.md)
+
+一个 Codex 技能，帮你检查待公开的文件、同步变更，并验证 GitHub 上的实际结果。日常更新沿用现有仓库和发布副本。项目介绍、截图、体验站和正式发版按需处理。
 
 **第一次用，建议先试一句话**
 
@@ -26,11 +28,19 @@ $skill-installer 请从 https://github.com/iamh90/github-publish-skill/tree/main
 | --- | --- |
 | [检查已有仓库](skills/github-publish/references/github.md) | 账号和可见性、默认分支、公开提交、标签、发行版、附件与自动化 |
 | [准备首次公开](skills/github-publish/references/local.md) | 仅复制清单内的文件，在独立目录检查内容与提交，不带入原 Git 历史 |
-| [同步改动](skills/github-publish/references/github.md) | 对照远端分支和上次发布记录，提醒新增、修改、删除和远端独有变更 |
-| [整理项目首页](skills/github-publish/references/showcase.md) | 验证安装命令、说明、演示素材及公开链接 |
+| [同步改动](skills/github-publish/references/github.md) | 核对实际分支与改动，复用已审文件的检查结果，提醒误删和远端冲突 |
+| [整理项目首页](skills/github-publish/references/showcase.md) | 默认提供中英文说明，按需增加其他语言。核对安装步骤、素材与链接 |
 | [发布版本](skills/github-publish/references/release.md) | 检查版本、发行说明、标签对应的提交和附件摘要，发布后复核下载物 |
 
 Python 脚本只处理本地文件和 Git 对象。实际创建仓库、推送或发版需要单独授权，由有权限的 GitHub 连接或 Git 完成。
+
+## 常用请求
+
+> 用 $github-publish 把这次修改同步到已有仓库，按实际用途分组提交，不发新版。
+
+> 用 $github-publish 整理项目介绍。在中文、英文基础上增加韩文，先在本地给我看。
+
+首次发布或整理介绍时，默认准备简体中文和英文，保留已有语言及入口。新配置可用 `--language ko` 等参数增加语言。翻译由 Codex 处理，脚本只记录选择。仅同步指定文件不会改写其他文档。
 
 ## 验证脚本
 
@@ -55,7 +65,9 @@ python -B -m unittest discover -s skills/github-publish/tests -v
 ## 安全边界
 
 - 自动扫描不会替你删除敏感信息。任何独立副本在人工核对前都可能仍含私人内容。配置文件、禁发词、草稿和报告要放在项目及发布目录之外。
-- 首次公开敏感项目时，使用 `--require-scanner` 强制执行目录扫描，另查 Git 历史、二进制、截图和元数据。检查脚本支持新根提交、单次直接后继提交或同一提交。多提交历史、子模块和 Git LFS 需要另行核验。
+- 首次公开敏感项目时，使用 `--require-scanner` 强制执行目录扫描，另查 Git 历史、二进制、截图和元数据。合并历史、子模块和 Git LFS 需要专项核验。
+- 一批连续提交可用 `--linear` 一次核对，要求 Gitleaks。已在中途删除的文件、早期提交说明也在检查范围。再次同步仍核对每个文件的摘要，仅复用同一基线、相同路径和内容的内置检查。可用 `--full` 强制重查。
+- 附件单独检查。APK 的资源短名只差大小写时，须提供可信 Android SDK Build Tools 及 Java，验证签名和资源表。普通压缩包的大小写冲突仍然阻止发布。
 - 本地记录只用于比对。向远端写入后，须从 GitHub 读回实际结果，再登记发布记录。
 - 反馈问题时只附最小虚构示例和脱敏后的错误。请勿在公开讨论里粘贴令牌、私人文件名、真实数据或完整扫描报告。
 
