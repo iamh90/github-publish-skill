@@ -95,7 +95,7 @@ $skill-installer 请从 https://github.com/iamh90/github-publish-skill/tree/main
 
 ### 首页需要什么演示
 
-技能会根据实际功能和已有说明[判断读者还需要看什么](skills/github-publish/references/showcase.md#选择展示方式)。输入输出或已有内容足够时，不新增演示素材。看布局用截图，演示拖动或多端联动用短动图，需要暂停、字幕或连续观看时用视频。
+技能会根据实际功能和已有说明[判断读者还需要看什么](skills/github-publish/references/showcase.md#选择展示方式)。**图文互补，避免重复。** 正文已列出将要上传的文件，就不用再贴同一份清单的截图。介绍多端预览工具时，一张图能让人看出同一页面在手机和电脑上的布局差异。整理首页时也会检查已有配图，保留必要的替代文字、命令和风险提示。演示拖动或多端联动时选短动图，需要暂停、字幕或连续观看时选视频。
 
 可以只要建议，也可以让技能选好后[在本地制作](skills/github-publish/references/demo.md)。制作和上传分别授权，更新仓库、整理首页或发版都不会自动附带演示素材。
 

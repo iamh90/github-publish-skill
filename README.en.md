@@ -95,7 +95,7 @@ Add a [tool comparison](skills/github-publish/references/showcase.md#同类工�
 
 ### Does the README need a demo?
 
-The skill [checks what readers still need to see](skills/github-publish/references/showcase.md#选择展示方式). If existing content or a reproducible example explains the result, it recommends no new demo media. A screenshot shows a layout, a short animation shows a drag or synchronized views, and a video suits continuous playback, captions or steps readers may need to pause.
+The skill [checks what readers still need to see](skills/github-publish/references/showcase.md#选择展示方式). **Each image should add something.** If the text lists the files to upload, skip a screenshot of the same list. For a device preview tool, a single screenshot can show how the same page looks on a phone and a desktop. The same check applies to existing images when revising a README. Keep useful alt text, copyable commands and warnings. A short animation can show a drag or synchronized views. Video works better when viewers need captions, continuous playback or a way to pause.
 
 Ask for a recommendation alone or let the skill choose and [make a local preview](skills/github-publish/references/demo.md). Creation and publication require separate authorization. Syncing a repository, editing the README or cutting a release never automatically includes demo assets.
 
