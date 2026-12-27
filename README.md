@@ -85,7 +85,7 @@ $skill-installer 请从 https://github.com/iamh90/github-publish-skill/tree/main
 
 首次公开发布或整理首页时，按项目类型查阅[厂商官方和高星社区项目](skills/github-publish/references/benchmarks.md)。核实同类产品如何展示安装、第一次使用和限制，说明采纳了哪些做法。日常文件同步保持原样。
 
-按[首页写作指引](skills/github-publish/references/showcase.md#仓库首页)，先讲谁遇到什么问题、用了项目能得到什么结果。复杂的分支或回退过程可用流程图解释。再从[读者常做的任务](skills/github-publish/references/showcase.md#选择案例)中选出最能证明这项价值的例子。比如，介绍文件分享工具时，让读者看清哪些文件能分享、哪些仍留在本地。只展示一次成功运行，读者就看不出它保护了什么。演示用虚构数据，避开作者的私人经历和内部业务。发布前逐个语言版本做[读者检查](skills/github-publish/references/showcase.md#读者检查)，核对介绍、演示与对应版本是否一致。
+按[首页写作指引](skills/github-publish/references/showcase.md#仓库首页)，先讲谁遇到什么问题、用了项目能得到什么结果。复杂的分支或回退过程可用流程图解释。再用[读者最常做的任务](skills/github-publish/references/showcase.md#选择案例)，尽量简短地说明产品的主要价值。例如，“只分享说明文件，原图留在本机”。先展示结果，再提供复现步骤。演示用虚构数据，避开作者的私人经历和内部业务。发布前逐个语言版本做[读者检查](skills/github-publish/references/showcase.md#读者检查)，核对介绍、演示与对应版本是否一致。
 
 首次发布项目或整理首页时，助手会沿用已有的[项目图标](skills/github-publish/references/showcase.md#项目图标)。缺图或你要求重绘时，按项目核心功能设计并在后台定稿。没有合适的图标技能时，当前智能体会直接编写 SVG 矢量代码。各语言共用一枚，无需逐稿确认。只检查时仅报告缺项，只预览时保留在本地。
 
