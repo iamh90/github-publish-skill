@@ -15,9 +15,11 @@
 
 <p align="center"><strong><a href="#安装到-codex">安装技能</a></strong> · <a href="#本地预览">本地预览</a> · <a href="skills/github-publish/SKILL.md">查看发布流程</a> · <a href="https://github.com/iamh90/github-publish-skill/issues">反馈问题</a></p>
 
-![只选 README.md，导出本地副本后预览，未上传任何文件。](docs/preview.svg)
+[![实测演示。拦截 .env，移除后只导出 README.md，最后完成本地预览。](docs/demo.webp)](docs/demo.mp4?raw=1)
 
-<p align="center">本地预览不会创建远端仓库，也不会上传文件。</p>
+<p align="center"><a href="docs/demo.mp4?raw=1">下载 14 秒演示视频（MP4）</a> · <a href="docs/preview.svg">查看静态流程图</a> · <a href="#制作演示视频">制作自己的演示</a></p>
+
+<p align="center">视频用虚构文件重放脚本的实际结果，省略了命令参数。全程在本地完成，没有上传示例文件。</p>
 
 ## 本地预览
 
@@ -65,9 +67,11 @@ $skill-installer 请从 https://github.com/iamh90/github-publish-skill/tree/main
 | [整理项目首页](skills/github-publish/references/showcase.md) | 默认提供中英文说明，按需增加其他语言。核对安装步骤、素材与链接 |
 | [发布版本](skills/github-publish/references/release.md) | 检查版本、发行说明、标签对应的提交和附件摘要，发布后复核下载物 |
 
-Python 脚本只处理本地文件和 Git 对象。实际创建仓库、推送或发版需要单独授权，由有权限的 GitHub 连接或 Git 完成。
+发布检查和视频生成在本地运行。参考项目检索仅在允许时读取公开资料。实际创建仓库、推送或发版需要单独授权，由有权限的 GitHub 连接或 Git 完成。
 
 ### 项目首页怎么排
+
+首次公开发布或整理首页时，按项目类型查阅[厂商官方和高星社区项目](skills/github-publish/references/benchmarks.md)。核实同类产品如何展示安装、第一次使用和限制，说明采纳了哪些做法。日常文件同步保持原样。
 
 默认参考[多端尺寸预览](https://github.com/iamh90/device-preview/blob/main/README.zh-CN.md)的[展示顺序](skills/github-publish/references/showcase.md#仓库首页)。先用项目标识、一句用途和可核实的徽章介绍产品，再放语言切换、下载或安装入口和实际示例。
 
@@ -76,6 +80,21 @@ Python 脚本只处理本地文件和 Git 对象。实际创建仓库、推送�
 有界面的产品优先建议短演示和可放大的静态截图。截图缺失或过时时，会[建议具体页面](skills/github-publish/references/showcase.md#截图建议)并说明理由。未经授权不会截图或上传，提醒也不会阻塞同步。技能和命令行工具则展示可以照做的输入和结果。
 
 整理首页时，可以按需加入[同类工具对比](skills/github-publish/references/showcase.md#同类工具对比)，说明各自适合什么场景。日常同步不会自动添加。
+
+## 制作演示视频
+
+> 用 $github-publish 为这个项目制作一段演示。挑选最能说明用途的操作，用虚构数据录制，生成字幕、动图、封面和 MP4。先本地验片，不上传。
+
+支持自动操作独立离线网页，也可以剪辑已审的 MP4、WebM、截图和真实终端输出。网页录制会核对每步的预期结果。视频为无声 H.264，原始素材和审核记录留在本地。详见[分镜、剪辑与验片](skills/github-publish/references/demo.md)。
+
+只在制作视频时需要 Pillow、支持 libx264 的 FFmpeg、同目录的 FFprobe 和合适的字体。网页实录另需 Node.js、Playwright 和 Chromium。在仓库根目录运行以下命令可复现上面的演示。将 PRIVATE 替换为项目之外已有的私有目录，preview 应为新目录。
+
+```sh
+python -B skills/github-publish/scripts/demo.py sample --out PRIVATE/preview
+python -B skills/github-publish/scripts/demo.py verify --out PRIVATE/preview
+```
+
+技术检查通过后，仍要核查画面、字幕和公开范围。整理首页时可按授权加入动图、视频链接、静态图和文字说明。
 
 ## 常用请求
 
@@ -96,7 +115,9 @@ python -B skills/github-publish/scripts/publish.py --help
 python -B -m unittest discover -s skills/github-publish/tests -v
 ```
 
-帮助页列出 `init`、`export`、`check`、`record` 四个命令。测试使用虚构内容、临时目录和本地 Git 仓库，不向 GitHub 推送。运行环境需要允许创建硬链接和本地 Git 传输。
+指定环境变量 `DEMO_FFMPEG` 为可信编码器绝对路径，再设置 `DEMO_WEB_TEST=1` 可运行可选的视频和网页用例。缺少相应环境时会列出跳过项，不能视为完整通过。
+
+发布脚本帮助页列出 `init`、`export`、`check`、`record` 四个命令。测试使用虚构内容、临时目录和本地 Git 仓库，不向 GitHub 推送。运行环境需要允许创建硬链接和本地 Git 传输。
 
 | 检查结果 | 下一步 |
 | --- | --- |
@@ -114,4 +135,4 @@ python -B -m unittest discover -s skills/github-publish/tests -v
 - 本地记录只用于比对。向远端写入后，须从 GitHub 读回实际结果，再登记发布记录。
 - 反馈问题时只附最小虚构示例和脱敏后的错误。请勿在公开讨论里粘贴令牌、私人文件名、真实数据或完整扫描报告。
 
-本项目采用 [MIT 许可证](LICENSE)。
+[更新日志](docs/CHANGELOG.md) · [MIT 许可证](LICENSE)

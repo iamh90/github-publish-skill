@@ -15,9 +15,11 @@
 
 <p align="center"><strong><a href="#install-in-codex">Install</a></strong> · <a href="#local-preview">Local&nbsp;preview</a> · <a href="skills/github-publish/SKILL.md">How&nbsp;it&nbsp;works</a> · <a href="https://github.com/iamh90/github-publish-skill/issues">Issues</a></p>
 
-![Export only README.md to a local copy and preview the files without uploading.](docs/preview.svg)
+[![A local run blocks .env, exports only README.md, then checks the preview.](docs/demo.webp)](docs/demo.mp4?raw=1)
 
-<p align="center">Local previews never create a remote repository or upload files.</p>
+<p align="center"><a href="docs/demo.mp4?raw=1">Download the 14-second MP4</a> · <a href="docs/preview.svg">Static walkthrough</a> · <a href="#make-a-demo-video">Make a demo</a></p>
+
+<p align="center">The demo replays actual results with synthetic files and Chinese captions. Command arguments are abbreviated. No sample files are uploaded.</p>
 
 ## Local preview
 
@@ -65,9 +67,11 @@ The scripts use Python 3.10+ and Git. Install [Gitleaks from a trusted release](
 | [Prepare documentation](skills/github-publish/references/showcase.md) | Provide Chinese and English by default. Verify setup instructions, media and links. |
 | [Publish a release](skills/github-publish/references/release.md) | Review versions, notes, tag targets and attachments, then verify downloads. |
 
-The Python scripts work locally. Creating repositories, pushing changes or publishing releases requires authorization and a suitable GitHub connection or Git.
+Publication checks and video production run locally. Optional research reads public information only when permitted. Creating repositories, pushing changes or publishing releases requires authorization and a suitable GitHub connection or Git.
 
 ### How the README is organized
+
+For first public releases and README reviews, compare [official and highly starred community projects](skills/github-publish/references/benchmarks.md) in the same category. Check setup, first-run examples and limitations. Explain the choices that fit this project. Routine file syncs skip research.
 
 The [default layout](skills/github-publish/references/showcase.md#仓库首页) follows [Device Preview](https://github.com/iamh90/device-preview). A project mark, a short description and verified badges lead into language links, a download or installation link and a working example.
 
@@ -76,6 +80,21 @@ When publishing a public project for the first time or updating its overview, th
 For graphical apps, the skill recommends a short demo with still images. If screenshots are missing or outdated, it [suggests specific screens](skills/github-publish/references/showcase.md#截图建议) and explains why. Suggestions never block a sync. Capturing and publishing images each require authorization. For skills and command-line tools, show a reproducible input and its output.
 
 Add a [tool comparison](skills/github-publish/references/showcase.md#同类工具对比) when it helps readers choose. A routine file sync leaves it alone.
+
+## Make a demo video
+
+> Use $github-publish to plan a short walkthrough, capture a real action using synthetic data and prepare a captioned MP4, animated preview and cover. Review locally without uploading.
+
+Record a self-contained offline web page with per-step assertions, or trim reviewed MP4/WebM clips and combine them with screenshots and real terminal output. The result is a silent H.264 video. Keep inputs and review records private. See the [storyboard and review guide](skills/github-publish/references/demo.md).
+
+Only media tasks require Pillow, FFmpeg with libx264, FFprobe alongside it and a suitable font. Browser capture additionally requires Node.js, Playwright and Chromium. From the repository root, replace PRIVATE with an existing private folder outside the repository. Use a new preview folder.
+
+```sh
+python -B skills/github-publish/scripts/demo.py sample --lang en --out PRIVATE/preview
+python -B skills/github-publish/scripts/demo.py verify --out PRIVATE/preview
+```
+
+Review the frames, captions and publishing scope before sharing. Add an animated preview, video download, still and text alternative when authorized.
 
 ## Example requests
 
@@ -88,6 +107,8 @@ Add a [tool comparison](skills/github-publish/references/showcase.md#同类工�
 New project overviews default to Simplified Chinese and English. Preserve existing languages and links. Add languages during profile initialization with repeatable options such as `--language ko`. Codex prepares translations. The script records language choices. A scoped file sync leaves unrelated documentation alone.
 
 ## Verify the scripts
+
+To include media tests, set `DEMO_FFMPEG` to the trusted executable’s absolute path and `DEMO_WEB_TEST=1` for browser tests. Check for skips when dependencies are missing.
 
 Run from the repository root. Substitute `python3` if needed.
 
@@ -114,4 +135,4 @@ The commands are `init`, `export`, `check` and `record`. Tests use synthetic dat
 - Verify what reached GitHub before recording results. Local state never grants permission.
 - Report problems with synthetic examples and redacted errors. Keep tokens, private file names, personal data and raw scan reports out of public discussions.
 
-Released under the [MIT license](LICENSE).
+[Changelog (Chinese)](docs/CHANGELOG.md) · [MIT license](LICENSE)
