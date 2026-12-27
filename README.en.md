@@ -79,7 +79,7 @@ For first public releases and README reviews, compare [official and highly starr
 
 The [README guide](skills/github-publish/references/showcase.md#仓库首页) starts with who the project helps, the problem it solves and what changes for the reader. A short diagram can explain a decision or a fallback. Then a worked example shows the input, the result and any limits. Before publishing, the assistant [reviews each language](skills/github-publish/references/showcase.md#读者检查) with the examples and images hidden. The opening should still make sense on its own.
 
-For a first publication or an authorized README update, the assistant reuses the [project icon](skills/github-publish/references/showcase.md#项目图标). If none exists, it designs and selects one based on the project’s purpose and uses it across languages. You can ask to review the design first. A read-only check only flags a missing icon. Previews stay local.
+For a first publication or an authorized README update, the assistant reuses the [project icon](skills/github-publish/references/showcase.md#项目图标). If the project has no icon or you request a redesign, the assistant draws one directly in SVG code based on the project’s core function. All languages use the same icon. You can ask to review the design first. A read-only check only flags a missing icon. Previews stay local.
 
 When publishing a public project for the first time or updating its overview, the skill adds a [live demo link](skills/github-publish/references/showcase.md#在线体验) to each README by default if visitors can try a core feature in a browser. It verifies the demo as a visitor before linking. Building or deploying a demo requires authorization.
 

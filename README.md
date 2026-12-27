@@ -79,7 +79,7 @@ $skill-installer 请从 https://github.com/iamh90/github-publish-skill/tree/main
 
 按[首页写作指引](skills/github-publish/references/showcase.md#仓库首页)，先讲谁遇到什么问题、用了项目能得到什么结果。遇到复杂的分支或回退过程，可用流程图解释。再通过实际案例展示操作、结果和限制。发布前，助手会逐个语言版本做[读者检查](skills/github-publish/references/showcase.md#读者检查)，暂时遮住配图和案例，确认只读开头也能看懂产品用途。
 
-首次发布项目或整理首页时，助手会沿用已有的[项目图标](skills/github-publish/references/showcase.md#项目图标)。没有图标时，助手会根据项目用途在后台设计并选定一枚，各语言共用，无需逐稿确认。只检查时仅报告缺项，只预览时保留在本地。
+首次发布项目或整理首页时，助手会沿用已有的[项目图标](skills/github-publish/references/showcase.md#项目图标)。缺图或你要求重绘时，助手会根据项目核心功能，直接用 SVG 矢量代码绘制图标并在后台定稿。各语言共用一枚，无需逐稿确认。只检查时仅报告缺项，只预览时保留在本地。
 
 首次公开发布或整理首页时，适合在浏览器中试用的项目默认在各语言首页提供[在线体验入口](skills/github-publish/references/showcase.md#在线体验)。先以访客身份试用，再放链接。新建或部署体验站需要相应授权。
 
