@@ -2,7 +2,7 @@
 
 <h1 align="center">GitHub Publish</h1>
 
-<p align="center">Check files locally with Codex, publish what you approve and verify what reached GitHub.</p>
+<p align="center">Choose which files to publish with Codex, check them locally for sensitive content and verify what reaches GitHub after approval.</p>
 
 <p align="center">
   <a href="#install-in-codex"><img alt="Codex Skill" src="https://img.shields.io/badge/Codex-Skill-156f68"></a>
@@ -13,19 +13,21 @@
 
 <p align="center"><a href="README.md">简体中文</a> · <strong>English</strong></p>
 
-<p align="center"><strong><a href="#install-in-codex">Install</a></strong> · <a href="#local-preview">Preview</a> · <a href="skills/github-publish/SKILL.md">Workflow</a> · <a href="https://github.com/iamh90/github-publish-skill/issues">Issues</a></p>
+<p align="center"><strong><a href="#install-in-codex">Install</a></strong> · <a href="#local-preview">Preview</a> · <a href="#does-the-readme-need-a-demo">Demo options</a> · <a href="skills/github-publish/SKILL.md">Workflow</a> · <a href="https://github.com/iamh90/github-publish-skill/issues">Issues</a></p>
 
 ![Export the selected README.md to a local copy, then preview it without uploading.](docs/preview.svg)
 
 ## Local preview
 
-After installation, try this in Codex.
+**First publication.** [Install the skill](#install-in-codex) and try a single file in Codex.
 
 > Use $github-publish to preview the current project locally. Include only README.md. List the files and risks. Do not create a repository or upload anything.
 
-With just README.md selected, the export reports `local-copy-only` and a file count of 1. Checking this copy without a commit baseline returns `preview-only`. Both results describe local operations. Review the files and scope before publishing.
+Expect one exported file (`local-copy-only`) and a check of that copy (`preview-only`). Both steps run locally. Review the contents and confirm the scope before uploading.
 
-For a read-only check, ask Codex to inspect the existing GitHub repository, versions and download links without changing anything.
+**Existing repository.** Check what visitors can see without making changes.
+
+> Use $github-publish to review this project’s public GitHub page in read-only mode. Compare setup instructions, the latest release and download links with the public source. Report any discrepancies.
 
 ## When to use the skill
 
@@ -79,7 +81,9 @@ Add a [tool comparison](skills/github-publish/references/showcase.md#同类工�
 
 The skill [checks what readers still need to see](skills/github-publish/references/showcase.md#选择展示方式). If existing content or a reproducible example explains the result, it recommends no new media. A screenshot shows a layout, a short animation shows a drag or synchronized views, and a video suits continuous playback, captions or steps readers may need to pause.
 
-Ask for a recommendation alone or let the skill choose and [make a local preview](skills/github-publish/references/demo.md). The browser can produce screenshots and animated WebP directly without FFmpeg. Creation and publication require separate authorization. Syncing a repository, editing the README or cutting a release never automatically includes demo assets.
+Ask for a recommendation alone or let the skill choose and [make a local preview](skills/github-publish/references/demo.md). Creation and publication require separate authorization. Syncing a repository, editing the README or cutting a release never automatically includes demo assets.
+
+**No video encoder?** The browser can capture screenshots and animated WebP directly. MP4 requires FFmpeg and FFprobe. If the script cannot find them, it reports the missing tools. You can still choose a screenshot or an animation.
 
 ## Example requests
 

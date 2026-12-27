@@ -2,7 +2,7 @@
 
 <h1 align="center">GitHub 项目发布</h1>
 
-<p align="center">用 Codex 在本地检查待上传的文件，确认发布范围后同步到 GitHub，再逐项核对。</p>
+<p align="center">用 Codex 选出要公开的文件，在本地检查敏感信息。授权上传后，逐项核对 GitHub 上的内容。</p>
 
 <p align="center">
   <a href="#安装到-codex"><img alt="Codex Skill" src="https://img.shields.io/badge/Codex-Skill-156f68"></a>
@@ -13,19 +13,21 @@
 
 <p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
 
-<p align="center"><strong><a href="#安装到-codex">安装</a></strong> · <a href="#本地预览">本地预览</a> · <a href="skills/github-publish/SKILL.md">发布流程</a> · <a href="https://github.com/iamh90/github-publish-skill/issues">反馈</a></p>
+<p align="center"><strong><a href="#安装到-codex">安装</a></strong> · <a href="#本地预览">本地预览</a> · <a href="#首页需要什么演示">演示素材</a> · <a href="skills/github-publish/SKILL.md">发布流程</a> · <a href="https://github.com/iamh90/github-publish-skill/issues">反馈</a></p>
 
 ![只导出指定的 README.md，在本地检查副本，不上传文件。](docs/preview.svg)
 
 ## 本地预览
 
-安装后，在 Codex 中试试这句话。
+**准备第一次公开**　[安装后](#安装到-codex)，在 Codex 里用一份文件试跑。
 
 > 用 $github-publish 在本地预览当前项目，只选 README.md。列出准备上传的文件和风险，不要建仓或上传。
 
-在只选中一份 README.md 的示例里，导出结果为 `local-copy-only`，文件数为 1。接着运行不带提交基线的检查，结果为 `preview-only`。这两个结果都只描述本地操作，仍需核对实际内容和授权范围。
+预期结果是导出 1 个文件（ `local-copy-only` ），再检查这个副本（ `preview-only` ）。这两步都在本地完成。上传前仍要逐项检查内容和授权范围。
 
-如果只想看线上现状，可以说「只读检查 GitHub 上的发布情况，核对源码、版本和下载入口，不改任何内容」。
+**已有公开仓库**　也可以只核对访客看到的内容。
+
+> 用 $github-publish 只读检查当前项目的 GitHub 首页。核对安装说明、最新发行版和下载链接，列出与公开源码不一致的地方，不做修改。
 
 ## 什么时候需要发布技能
 
@@ -79,7 +81,9 @@ $skill-installer 请从 https://github.com/iamh90/github-publish-skill/tree/main
 
 技能会根据实际功能和已有说明[判断读者还需要看什么](skills/github-publish/references/showcase.md#选择展示方式)。输入输出或已有内容足够时，不新增素材。看布局用截图，演示拖动或多端联动用短动图，需要暂停、字幕或连续观看时用视频。
 
-可以只要建议，也可以让技能选好后[在本地制作](skills/github-publish/references/demo.md)。网页截图和 WebP 动图用浏览器直接生成，无需 FFmpeg。制作和上传分别授权，更新仓库、整理首页或发版都不会自动附带素材。
+可以只要建议，也可以让技能选好后[在本地制作](skills/github-publish/references/demo.md)。制作和上传分别授权，更新仓库、整理首页或发版都不会自动附带素材。
+
+**没有视频编码器也能做什么？** 网页截图和 WebP 动图由浏览器直接生成。制作 MP4 视频才需要 FFmpeg 和 FFprobe。脚本找不到这两个工具时会提示缺少的依赖，可以先用静态图或动图。
 
 ## 常用请求
 
