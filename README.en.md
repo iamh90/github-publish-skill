@@ -18,7 +18,7 @@
 ## What the skill helps you publish
 
 - **Part of a private project.** Export only the files you select to a clean copy, leaving private commit history behind. Review the scan results before sharing anything.
-- **A project people can understand.** Introduce the problem and the outcome in each language, then show a working example. Add a diagram or demo when it clarifies a step.
+- **Give visitors a reason to try your project.** Lead with the most useful benefit. Show it in a familiar task and keep the conditions that matter in every language.
 - **An update you can verify.** Compare changes with the current GitHub branch, publish only what you authorize and check the resulting files. Verify download links separately for releases.
 
 ## Local preview
@@ -27,7 +27,7 @@
 
 > Use $github-publish to preview the current project locally. Include only README.md. List the files and risks. Do not create a repository or upload anything.
 
-![Export the selected README.md to a local copy, then preview it without uploading.](docs/preview.svg)
+[See the local preview steps](docs/preview.svg)
 
 The export creates a local copy containing just one file (`local-copy-only`). Checking that copy without a commit baseline returns `preview-only`. Nothing has been uploaded. Review the contents and confirm the scope before publishing.
 
@@ -85,7 +85,7 @@ For example, a translation skill can draft the English guide while the agent che
 
 For first public releases and README reviews, compare [official and highly starred community projects](skills/github-publish/references/benchmarks.md) in the same category. Check setup, first-run examples and limitations. Explain the choices that fit this project. Routine file syncs skip research.
 
-The [README guide](skills/github-publish/references/showcase.md#仓库首页) starts with who the project helps, the problem it solves and what changes for the reader. A short diagram can explain a decision or a fallback. Pick the [most familiar task](skills/github-publish/references/showcase.md#选择案例) that proves the main benefit. Keep the example short. “Share the instructions and keep the original photos on your computer.” Show the result before the steps to reproduce it. Examples use fictional data and leave out the author’s routines and internal business. Before publishing, the assistant [checks each language](skills/github-publish/references/showcase.md#读者检查) against the demo and the version it describes.
+The [README guide](skills/github-publish/references/showcase.md#仓库首页) puts **the main benefit first, then ease of reading**. Explain who the project helps, what changes and why the reader can trust that claim. Prove it with a [familiar task](skills/github-publish/references/showcase.md#选择案例), such as sharing a guide while keeping the original photos on your computer. Show the result before the steps. When two examples make the point equally well, use the shorter one. Use fictional data and leave out private routines and internal work. Before publishing, [check each language](skills/github-publish/references/showcase.md#读者检查) against the actual version, including requirements and demo results.
 
 For a first publication or an authorized README update, the assistant reuses the [project icon](skills/github-publish/references/showcase.md#项目图标). For a missing icon or a requested redesign, the design reflects the project’s core function. If no suitable icon skill is available, the agent draws it directly in SVG code. All languages use the same icon. You can ask to review the design first. A read-only check only flags a missing icon. Previews stay local.
 
@@ -95,7 +95,7 @@ Add a [tool comparison](skills/github-publish/references/showcase.md#同类工�
 
 ### Does the README need a demo?
 
-The skill [checks what readers still need to see](skills/github-publish/references/showcase.md#选择展示方式). **Each image should add something.** If the text lists the files to upload, skip a screenshot of the same list. For a device preview tool, a single screenshot can show how the same page looks on a phone and a desktop. The same check applies to existing images when revising a README. Keep useful alt text, copyable commands and warnings. A short animation can show a drag or synchronized views. Video works better when viewers need captions, continuous playback or a way to pause.
+The skill [chooses a format](skills/github-publish/references/showcase.md#选择展示方式) by asking **what would be harder to understand or verify without this visual?** Skip a report screenshot if all it adds is a version number. A side-by-side image can show layout differences across devices. A short animation can show two screens responding to one drag. Use video when viewers need to pause and check a sequence of actions. Review existing visuals too, keeping useful alt text, copyable commands and warnings.
 
 Ask for a recommendation alone or let the skill choose and [make a local preview](skills/github-publish/references/demo.md). Creation and publication require separate authorization. Syncing a repository, editing the README or cutting a release never automatically includes demo assets.
 
