@@ -24,6 +24,6 @@ python -B scripts/benchmarks.py --kind skill --online
 
 - 技能安装和试用可查 [OpenAI Skills](https://github.com/openai/skills)、[Anthropic Skills](https://github.com/anthropics/skills) 和 [Superpowers](https://github.com/obra/superpowers)。只给实际支持的平台写安装步骤。
 - 命令行工具可查 [GitHub CLI](https://github.com/cli/cli) 的分平台入口和 [VHS](https://github.com/charmbracelet/vhs) 的演示与输入对应方式。
-- 需要解释复杂流程时可查 [Google Harness²](https://github.com/google-research/harness2#video-overview) 的短动图与独立视频。静态结果更易看懂时保留静态图。在线体验仍需独立实测。
+- 需要解释复杂流程时可查 [Google Harness²](https://github.com/google-research/harness2#video-overview) 的短动图与独立视频。参考项目有视频不构成本项目需要制作或上传视频的依据。优先保留能说明问题的静态结果。在线体验仍需独立实测。
 
 以上链接是检索起点，按当次实际项目取舍。核对 [GitHub 对 README 的说明](https://docs.github.com/zh/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes) 和[仓库搜索语法](https://docs.github.com/zh/search-github/searching-on-github/searching-for-repositories)。

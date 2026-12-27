@@ -15,11 +15,7 @@
 
 <p align="center"><strong><a href="#install-in-codex">Install</a></strong> · <a href="#local-preview">Preview</a> · <a href="skills/github-publish/SKILL.md">Workflow</a> · <a href="https://github.com/iamh90/github-publish-skill/issues">Issues</a></p>
 
-[![A local run blocks .env, exports only README.md, then checks the preview.](docs/demo.webp)](docs/demo.mp4?raw=1)
-
-<p align="center"><a href="docs/demo.mp4?raw=1">Download MP4</a> · <a href="docs/preview.svg">Still</a> · <a href="#make-a-demo-video">Make a demo</a></p>
-
-<p align="center">The 14-second demo replays actual results with synthetic files and Chinese captions. Command arguments are abbreviated. No sample files are uploaded.</p>
+![Export the selected README.md to a local copy, then preview it without uploading.](docs/preview.svg)
 
 ## Local preview
 
@@ -77,24 +73,13 @@ The [default layout](skills/github-publish/references/showcase.md#仓库首页) 
 
 When publishing a public project for the first time or updating its overview, the skill adds a [live demo link](skills/github-publish/references/showcase.md#在线体验) to each README by default if visitors can try a core feature in a browser. It verifies the demo as a visitor before linking. Building or deploying a demo requires authorization.
 
-For graphical apps, the skill recommends a short demo with still images. If screenshots are missing or outdated, it [suggests specific screens](skills/github-publish/references/showcase.md#截图建议) and explains why. Suggestions never block a sync. Capturing and publishing images each require authorization. For skills and command-line tools, show a reproducible input and its output.
+For graphical apps, start with screenshots of the key screens. If screenshots are missing or outdated, it [suggests specific screens](skills/github-publish/references/showcase.md#截图建议) and explains why. Suggestions never block a sync. Capturing and publishing images each require authorization. For skills and command-line tools, show a reproducible input and its output.
 
 Add a [tool comparison](skills/github-publish/references/showcase.md#同类工具对比) when it helps readers choose. A routine file sync leaves it alone.
 
-## Make a demo video
+### When to use video
 
-> Use $github-publish to plan a short walkthrough, capture a real action using synthetic data and prepare a captioned MP4, animated preview and cover. Review locally without uploading.
-
-Record a self-contained offline web page with per-step assertions, or trim reviewed MP4/WebM clips and combine them with screenshots and real terminal output. The result is a silent H.264 video. Keep inputs and review records private. See the [storyboard and review guide](skills/github-publish/references/demo.md).
-
-Only media tasks require Pillow, FFmpeg with libx264, FFprobe alongside it and a suitable font. Browser capture additionally requires Node.js, Playwright and Chromium. From the repository root, replace PRIVATE with an existing private folder outside the repository. Use a new preview folder.
-
-```sh
-python -B skills/github-publish/scripts/demo.py sample --lang en --out PRIVATE/preview
-python -B skills/github-publish/scripts/demo.py verify --out PRIVATE/preview
-```
-
-Review the frames, captions and publishing scope before sharing. Add an animated preview, video download, still and text alternative when authorized.
+Use a reproducible example when the command and result tell the story. For gestures, drag-and-drop or motion, [request a local walkthrough](skills/github-publish/references/demo.md) if it helps. Recording and publishing are separate choices. Publishing a project, updating a README or cutting a release never automatically adds demo videos or animations. Specify which assets to share.
 
 ## Example requests
 

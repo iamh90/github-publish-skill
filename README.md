@@ -15,11 +15,7 @@
 
 <p align="center"><strong><a href="#安装到-codex">安装</a></strong> · <a href="#本地预览">本地预览</a> · <a href="skills/github-publish/SKILL.md">发布流程</a> · <a href="https://github.com/iamh90/github-publish-skill/issues">反馈</a></p>
 
-[![实测演示。拦截 .env，移除后只导出 README.md，最后完成本地预览。](docs/demo.webp)](docs/demo.mp4?raw=1)
-
-<p align="center"><a href="docs/demo.mp4?raw=1">下载 MP4</a> · <a href="docs/preview.svg">静态图</a> · <a href="#制作演示视频">制作演示</a></p>
-
-<p align="center">14 秒演示使用虚构文件，展示本地运行结果。命令参数已省略，全程未上传示例文件。</p>
+![只导出指定的 README.md，在本地检查副本，不上传文件。](docs/preview.svg)
 
 ## 本地预览
 
@@ -77,24 +73,13 @@ $skill-installer 请从 https://github.com/iamh90/github-publish-skill/tree/main
 
 首次公开发布或整理首页时，适合在浏览器中试用的项目默认在各语言首页提供[在线体验入口](skills/github-publish/references/showcase.md#在线体验)。先以访客身份试用，再放链接。新建或部署体验站需要相应授权。
 
-有界面的产品优先建议短演示和可放大的静态截图。截图缺失或过时时，会[建议具体页面](skills/github-publish/references/showcase.md#截图建议)并说明理由。未经授权不会截图或上传，提醒也不会阻塞同步。技能和命令行工具则展示可以照做的输入和结果。
+有界面的产品优先展示关键页面截图。截图缺失或过时时，会[建议具体页面](skills/github-publish/references/showcase.md#截图建议)并说明理由。未经授权不会截图或上传，提醒也不会阻塞同步。技能和命令行工具则展示可以照做的输入和结果。
 
 整理首页时，可以按需加入[同类工具对比](skills/github-publish/references/showcase.md#同类工具对比)，说明各自适合什么场景。日常同步不会自动添加。
 
-## 制作演示视频
+### 什么时候用视频
 
-> 用 $github-publish 为这个项目制作一段演示。挑选最能说明用途的操作，用虚构数据录制，生成字幕、动图、封面和 MP4。先本地验片，不上传。
-
-支持自动操作独立离线网页，也可以剪辑已审的 MP4、WebM、截图和真实终端输出。网页录制会核对每步的预期结果。视频为无声 H.264，原始素材和审核记录留在本地。详见[分镜、剪辑与验片](skills/github-publish/references/demo.md)。
-
-只在制作视频时需要 Pillow、支持 libx264 的 FFmpeg、同目录的 FFprobe 和合适的字体。网页实录另需 Node.js、Playwright 和 Chromium。在仓库根目录运行以下命令可复现上面的演示。将 PRIVATE 替换为项目之外已有的私有目录，preview 应为新目录。
-
-```sh
-python -B skills/github-publish/scripts/demo.py sample --out PRIVATE/preview
-python -B skills/github-publish/scripts/demo.py verify --out PRIVATE/preview
-```
-
-技术检查通过后，仍要核查画面、字幕和公开范围。整理首页时可按授权加入动图、视频链接、静态图和文字说明。
+命令和结果能说清楚时，直接展示示例。拖放、手势或连续动效难以用静态图说明时，可以[按需制作演示](skills/github-publish/references/demo.md)。只有明确要求制作时才生成本地样片。发布项目、更新说明和发版都不会自动上传视频或动图，公开哪些素材由你指定。
 
 ## 常用请求
 
