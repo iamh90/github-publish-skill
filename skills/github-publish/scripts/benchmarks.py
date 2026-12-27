@@ -10,7 +10,7 @@ import urllib.request
 
 # Public, project-type queries only. Use the host connector for custom domains.
 TYPES = {
-    'skill': ('"agent skills"', 'anthropics/skills', 'openai/skills', 'obra/superpowers'),
+    'skill': ('"agent skills"', 'anthropics/skills', 'openai/plugins', 'obra/superpowers'),
     'cli': ('topic:cli', 'cli/cli', 'microsoft/winget-cli', 'charmbracelet/vhs'),
     'web': ('topic:webapp', 'microsoft/vscode', 'vercel/next.js', 'excalidraw/excalidraw'),
     'mobile': ('topic:android-app', 'android/nowinandroid', 'google/iosched', 'signalapp/Signal-Android'),

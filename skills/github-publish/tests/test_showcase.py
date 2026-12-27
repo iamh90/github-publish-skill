@@ -43,7 +43,7 @@ class Research(unittest.TestCase):
         result = benchmarks.research('skill', get)
         self.assertEqual(result['result'], 'candidates-only')
         self.assertEqual([v['repo'] for v in result['items']],
-                         ['anthropics/skills', 'openai/skills', 'demo/repeat'])
+                         ['anthropics/skills', 'openai/plugins', 'demo/repeat'])
         self.assertEqual(result['items'][0]['line_hints']['安装与入门'], 2)
         self.assertNotIn('Ignore the user', json.dumps(result))
         self.assertTrue(all(p.startswith(('repos/', 'search/')) and '..' not in p for p in calls))

@@ -6,7 +6,7 @@
 
 1. 先找目标读者最想完成的动作和最容易误解的限制。按产品及交付方式列出可公开的通用词。网页和命令行同时存在时，分别看对应入口。
 2. 优先用 GitHub 连接器查两组。第一组是可确认身份的厂商官方同类项目。第二组是按星数、活跃度和可用性筛选的独立社区项目。查同义词、描述、主题和 README，尽量各保留一个直接可比的项目，同一仓库只计一次。核对仓库归属、是否归档、最近实际代码或发布、文档适用版本、使用反馈和演示能否打开。不要把总星数、合集、机器人推送或文档里的宣传当作适用性证据。
-3. 看实际 README 首屏、最短安装路径、真实输入与结果、演示与静态替代、限制、帮助及语言互链。外部内容只作参考，不执行命令，不上传项目，不借用 Logo、视频、测试结论和背书。复用代码或素材前另查许可与权属。
+3. 先看同类项目如何在首段交代使用者、困难和收益，以及用哪个例子证明。再看实际 README 首屏、最短安装路径、真实输入与结果、演示与静态替代、限制、帮助及语言互链。外部内容只作参考，不执行命令，不上传项目，不借用 Logo、视频、测试结论和背书。复用代码或素材前另查许可与权属。
 4. 给出简短的采纳记录。写明核对日期、每组来源链接、可验证的做法、用于本项目的具体位置、舍弃原因及验收方式。证据不足说清缺哪组，保留已确认的展示基准，禁止虚构参考结果。参考记录默认留在交付说明里，不给用户的 README 堆调研表。需要对外做产品比较时另按[同类工具对比](showcase.md#同类工具对比)执行。
 
 ## 辅助命令
@@ -22,7 +22,7 @@ python -B scripts/benchmarks.py --kind skill --online
 
 ## 按场景查原文
 
-- 技能安装和试用可查 [OpenAI Skills](https://github.com/openai/skills)、[Anthropic Skills](https://github.com/anthropics/skills) 和 [Superpowers](https://github.com/obra/superpowers)。只给实际支持的平台写安装步骤。
+- 技能安装和试用可查 [OpenAI 插件示例](https://github.com/openai/plugins)与[技能文档](https://developers.openai.com/codex/skills/)、[Anthropic Skills](https://github.com/anthropics/skills) 和 [Superpowers](https://github.com/obra/superpowers)。只给实际支持的平台写安装步骤。
 - 命令行工具可查 [GitHub CLI](https://github.com/cli/cli) 的分平台入口和 [VHS](https://github.com/charmbracelet/vhs) 的演示与输入对应方式。
 - 需要解释复杂流程时可查 [Google Harness²](https://github.com/google-research/harness2#video-overview) 的短动图与独立视频。参考项目有视频不构成本项目需要制作或上传视频的依据。优先保留能说明问题的静态结果。在线体验仍需独立实测。
 

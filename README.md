@@ -2,7 +2,7 @@
 
 <h1 align="center">GitHub 项目发布</h1>
 
-<p align="center">用 Codex 选出要公开的文件，在本地检查敏感信息。授权上传后，逐项核对 GitHub 上的内容。</p>
+<p align="center">想公开项目，又怕把私有文件一起传上去？用 Codex 先在本地核对要分享的内容，发布后再检查访客能看到什么。</p>
 
 <p align="center">
   <a href="#安装到-codex"><img alt="Codex Skill" src="https://img.shields.io/badge/Codex-Skill-156f68"></a>
@@ -15,15 +15,21 @@
 
 <p align="center"><strong><a href="#安装到-codex">安装</a></strong> · <a href="#本地预览">本地预览</a> · <a href="#首页需要什么演示">演示素材</a> · <a href="skills/github-publish/SKILL.md">发布流程</a> · <a href="https://github.com/iamh90/github-publish-skill/issues">反馈</a></p>
 
-![只导出指定的 README.md，在本地检查副本，不上传文件。](docs/preview.svg)
+## 可以帮你做什么
+
+- **从私人项目里选出能公开的部分。** 按清单生成独立副本，保留原项目，不带入私人提交历史。上传前先看敏感信息检查结果。
+- **把项目介绍写给第一次来的人。** 各语言版本先说明项目解决的问题和使用效果，再用实际案例验证。步骤难以讲清时，按需配图或演示。
+- **核对实际发布结果。** 对照远端分支检查差异，按授权同步后回读文件。发布新版本时，另外核验下载入口。
 
 ## 本地预览
 
-**准备第一次公开**　[安装后](#安装到-codex)，在 Codex 里用一份文件试跑。
+**不上传文件，能先看到哪些内容会被公开吗？** [安装技能](#安装到-codex)后，打开一个已有 README.md 的项目，在 Codex 中试试下面的请求。
 
 > 用 $github-publish 在本地预览当前项目，只选 README.md。列出准备上传的文件和风险，不要建仓或上传。
 
-预期结果是导出 1 个文件（ `local-copy-only` ），再检查这个副本（ `preview-only` ）。这两步都在本地完成。上传前仍要逐项检查内容和授权范围。
+![只导出指定的 README.md，在本地检查副本，不上传文件。](docs/preview.svg)
+
+导出结果应当只有 1 个文件（ `local-copy-only` ）。在没有指定提交基线时，检查结果是仅预览（ `preview-only` ）。此时没有上传任何文件，发布前仍要核对内容和授权范围。
 
 **已有公开仓库**　也可以只核对访客看到的内容。
 
@@ -45,7 +51,7 @@
 
 ## 安装到 Codex
 
-先阅读 [技能说明](skills/github-publish/SKILL.md) 和 [本地检查方法](skills/github-publish/references/local.md)。在提供 [技能安装器](https://github.com/openai/skills/blob/main/skills/.system/skill-installer/SKILL.md) 的 Codex 中输入
+先阅读 [技能说明](skills/github-publish/SKILL.md) 和 [本地检查方法](skills/github-publish/references/local.md)。在提供 [技能安装器](https://developers.openai.com/codex/skills/) 的 Codex 中输入
 
 ```text
 $skill-installer 请从 https://github.com/iamh90/github-publish-skill/tree/main/skills/github-publish 安装这个技能。
@@ -71,7 +77,7 @@ $skill-installer 请从 https://github.com/iamh90/github-publish-skill/tree/main
 
 首次公开发布或整理首页时，按项目类型查阅[厂商官方和高星社区项目](skills/github-publish/references/benchmarks.md)。核实同类产品如何展示安装、第一次使用和限制，说明采纳了哪些做法。日常文件同步保持原样。
 
-默认参考[多端尺寸预览](https://github.com/iamh90/device-preview/blob/main/README.zh-CN.md)的[展示顺序](skills/github-publish/references/showcase.md#仓库首页)。先用项目标识、一句用途和可核实的徽章介绍产品，再放语言切换、下载或安装入口和实际示例。
+按[首页写作指引](skills/github-publish/references/showcase.md#仓库首页)，先讲谁遇到什么问题、用了项目能得到什么结果。遇到复杂的分支或回退过程，可用流程图解释。再通过实际案例展示操作、结果和限制。发布前，助手会逐个语言版本做[读者检查](skills/github-publish/references/showcase.md#读者检查)，暂时遮住配图和案例，确认只读开头也能看懂产品用途。
 
 首次公开发布或整理首页时，适合在浏览器中试用的项目默认在各语言首页提供[在线体验入口](skills/github-publish/references/showcase.md#在线体验)。先以访客身份试用，再放链接。新建或部署体验站需要相应授权。
 

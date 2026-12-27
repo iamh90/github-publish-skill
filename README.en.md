@@ -2,7 +2,7 @@
 
 <h1 align="center">GitHub Publish</h1>
 
-<p align="center">Choose which files to publish with Codex, check them locally for sensitive content and verify what reaches GitHub after approval.</p>
+<p align="center">Publish the parts of your project you want to share. Check the files in Codex before uploading and verify what visitors can actually see on GitHub.</p>
 
 <p align="center">
   <a href="#install-in-codex"><img alt="Codex Skill" src="https://img.shields.io/badge/Codex-Skill-156f68"></a>
@@ -15,15 +15,21 @@
 
 <p align="center"><strong><a href="#install-in-codex">Install</a></strong> · <a href="#local-preview">Preview</a> · <a href="#does-the-readme-need-a-demo">Demo options</a> · <a href="skills/github-publish/SKILL.md">Workflow</a> · <a href="https://github.com/iamh90/github-publish-skill/issues">Issues</a></p>
 
-![Export the selected README.md to a local copy, then preview it without uploading.](docs/preview.svg)
+## What the skill helps you publish
+
+- **Part of a private project.** Export only the files you select to a clean copy, leaving private commit history behind. Review the scan results before sharing anything.
+- **A project people can understand.** Introduce the problem and the outcome in each language, then show a working example. Add a diagram or demo when it clarifies a step.
+- **An update you can verify.** Compare changes with the current GitHub branch, publish only what you authorize and check the resulting files. Verify download links separately for releases.
 
 ## Local preview
 
-**First publication.** [Install the skill](#install-in-codex) and try a single file in Codex.
+**Can you see exactly what would be shared without uploading anything?** After [installation](#install-in-codex), try this request in Codex from a project with a README.
 
 > Use $github-publish to preview the current project locally. Include only README.md. List the files and risks. Do not create a repository or upload anything.
 
-Expect one exported file (`local-copy-only`) and a check of that copy (`preview-only`). Both steps run locally. Review the contents and confirm the scope before uploading.
+![Export the selected README.md to a local copy, then preview it without uploading.](docs/preview.svg)
+
+The export creates a local copy containing just one file (`local-copy-only`). Checking that copy without a commit baseline returns `preview-only`. Nothing has been uploaded. Review the contents and confirm the scope before publishing.
 
 **Existing repository.** Check what visitors can see without making changes.
 
@@ -45,7 +51,7 @@ Existing [Git hooks](https://git-scm.com/docs/githooks) or automation may alread
 
 ## Install in Codex
 
-Review the [skill instructions](skills/github-publish/SKILL.md) and [local checks](skills/github-publish/references/local.md) first. These internal instructions are in Chinese. In Codex with the [skill installer](https://github.com/openai/skills/blob/main/skills/.system/skill-installer/SKILL.md), ask
+Review the [skill instructions](skills/github-publish/SKILL.md) and [local checks](skills/github-publish/references/local.md) first. These internal instructions are in Chinese. In Codex with the [skill installer](https://developers.openai.com/codex/skills/), ask
 
 ```text
 $skill-installer Install https://github.com/iamh90/github-publish-skill/tree/main/skills/github-publish
@@ -71,7 +77,7 @@ Publication checks and demo creation run locally. Optional research reads public
 
 For first public releases and README reviews, compare [official and highly starred community projects](skills/github-publish/references/benchmarks.md) in the same category. Check setup, first-run examples and limitations. Explain the choices that fit this project. Routine file syncs skip research.
 
-The [default layout](skills/github-publish/references/showcase.md#仓库首页) follows [Device Preview](https://github.com/iamh90/device-preview). A project mark, a short description and verified badges lead into language links, a download or installation link and a working example.
+The [README guide](skills/github-publish/references/showcase.md#仓库首页) starts with who the project helps, the problem it solves and what changes for the reader. A short diagram can explain a decision or a fallback. Then a worked example shows the input, the result and any limits. Before publishing, the assistant [reviews each language](skills/github-publish/references/showcase.md#读者检查) with the examples and images hidden. The opening should still make sense on its own.
 
 When publishing a public project for the first time or updating its overview, the skill adds a [live demo link](skills/github-publish/references/showcase.md#在线体验) to each README by default if visitors can try a core feature in a browser. It verifies the demo as a visitor before linking. Building or deploying a demo requires authorization.
 
