@@ -13,13 +13,13 @@
 
 <p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
 
-<p align="center"><strong><a href="#安装到-codex">安装技能</a></strong> · <a href="#本地预览">本地预览</a> · <a href="skills/github-publish/SKILL.md">查看发布流程</a> · <a href="https://github.com/iamh90/github-publish-skill/issues">反馈问题</a></p>
+<p align="center"><strong><a href="#安装到-codex">安装</a></strong> · <a href="#本地预览">本地预览</a> · <a href="skills/github-publish/SKILL.md">发布流程</a> · <a href="https://github.com/iamh90/github-publish-skill/issues">反馈</a></p>
 
 [![实测演示。拦截 .env，移除后只导出 README.md，最后完成本地预览。](docs/demo.webp)](docs/demo.mp4?raw=1)
 
-<p align="center"><a href="docs/demo.mp4?raw=1">下载 14 秒演示视频（MP4）</a> · <a href="docs/preview.svg">查看静态流程图</a> · <a href="#制作演示视频">制作自己的演示</a></p>
+<p align="center"><a href="docs/demo.mp4?raw=1">下载 MP4</a> · <a href="docs/preview.svg">静态图</a> · <a href="#制作演示视频">制作演示</a></p>
 
-<p align="center">视频用虚构文件重放脚本的实际结果，省略了命令参数。全程在本地完成，没有上传示例文件。</p>
+<p align="center">14 秒演示使用虚构文件，展示本地运行结果。命令参数已省略，全程未上传示例文件。</p>
 
 ## 本地预览
 

@@ -13,13 +13,13 @@
 
 <p align="center"><a href="README.md">简体中文</a> · <strong>English</strong></p>
 
-<p align="center"><strong><a href="#install-in-codex">Install</a></strong> · <a href="#local-preview">Local&nbsp;preview</a> · <a href="skills/github-publish/SKILL.md">How&nbsp;it&nbsp;works</a> · <a href="https://github.com/iamh90/github-publish-skill/issues">Issues</a></p>
+<p align="center"><strong><a href="#install-in-codex">Install</a></strong> · <a href="#local-preview">Preview</a> · <a href="skills/github-publish/SKILL.md">Workflow</a> · <a href="https://github.com/iamh90/github-publish-skill/issues">Issues</a></p>
 
 [![A local run blocks .env, exports only README.md, then checks the preview.](docs/demo.webp)](docs/demo.mp4?raw=1)
 
-<p align="center"><a href="docs/demo.mp4?raw=1">Download the 14-second MP4</a> · <a href="docs/preview.svg">Static walkthrough</a> · <a href="#make-a-demo-video">Make a demo</a></p>
+<p align="center"><a href="docs/demo.mp4?raw=1">Download MP4</a> · <a href="docs/preview.svg">Still</a> · <a href="#make-a-demo-video">Make a demo</a></p>
 
-<p align="center">The demo replays actual results with synthetic files and Chinese captions. Command arguments are abbreviated. No sample files are uploaded.</p>
+<p align="center">The 14-second demo replays actual results with synthetic files and Chinese captions. Command arguments are abbreviated. No sample files are uploaded.</p>
 
 ## Local preview
 
