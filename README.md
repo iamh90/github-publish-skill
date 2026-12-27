@@ -79,15 +79,17 @@ $skill-installer 请从 https://github.com/iamh90/github-publish-skill/tree/main
 
 按[首页写作指引](skills/github-publish/references/showcase.md#仓库首页)，先讲谁遇到什么问题、用了项目能得到什么结果。遇到复杂的分支或回退过程，可用流程图解释。再通过实际案例展示操作、结果和限制。发布前，助手会逐个语言版本做[读者检查](skills/github-publish/references/showcase.md#读者检查)，暂时遮住配图和案例，确认只读开头也能看懂产品用途。
 
+首次发布项目或整理首页时，助手会沿用已有的[项目图标](skills/github-publish/references/showcase.md#项目图标)。没有图标时，助手会根据项目用途在后台设计并选定一枚，各语言共用，无需逐稿确认。只检查时仅报告缺项，只预览时保留在本地。
+
 首次公开发布或整理首页时，适合在浏览器中试用的项目默认在各语言首页提供[在线体验入口](skills/github-publish/references/showcase.md#在线体验)。先以访客身份试用，再放链接。新建或部署体验站需要相应授权。
 
 整理首页时，可以按需加入[同类工具对比](skills/github-publish/references/showcase.md#同类工具对比)，说明各自适合什么场景。日常同步不会自动添加。
 
 ### 首页需要什么演示
 
-技能会根据实际功能和已有说明[判断读者还需要看什么](skills/github-publish/references/showcase.md#选择展示方式)。输入输出或已有内容足够时，不新增素材。看布局用截图，演示拖动或多端联动用短动图，需要暂停、字幕或连续观看时用视频。
+技能会根据实际功能和已有说明[判断读者还需要看什么](skills/github-publish/references/showcase.md#选择展示方式)。输入输出或已有内容足够时，不新增演示素材。看布局用截图，演示拖动或多端联动用短动图，需要暂停、字幕或连续观看时用视频。
 
-可以只要建议，也可以让技能选好后[在本地制作](skills/github-publish/references/demo.md)。制作和上传分别授权，更新仓库、整理首页或发版都不会自动附带素材。
+可以只要建议，也可以让技能选好后[在本地制作](skills/github-publish/references/demo.md)。制作和上传分别授权，更新仓库、整理首页或发版都不会自动附带演示素材。
 
 **没有视频编码器也能做什么？** 网页截图和 WebP 动图由浏览器直接生成。制作 MP4 视频才需要 FFmpeg 和 FFprobe。脚本找不到这两个工具时会提示缺少的依赖，可以先用静态图或动图。
 

@@ -79,13 +79,15 @@ For first public releases and README reviews, compare [official and highly starr
 
 The [README guide](skills/github-publish/references/showcase.md#仓库首页) starts with who the project helps, the problem it solves and what changes for the reader. A short diagram can explain a decision or a fallback. Then a worked example shows the input, the result and any limits. Before publishing, the assistant [reviews each language](skills/github-publish/references/showcase.md#读者检查) with the examples and images hidden. The opening should still make sense on its own.
 
+For a first publication or an authorized README update, the assistant reuses the [project icon](skills/github-publish/references/showcase.md#项目图标). If none exists, it designs and selects one based on the project’s purpose and uses it across languages. You can ask to review the design first. A read-only check only flags a missing icon. Previews stay local.
+
 When publishing a public project for the first time or updating its overview, the skill adds a [live demo link](skills/github-publish/references/showcase.md#在线体验) to each README by default if visitors can try a core feature in a browser. It verifies the demo as a visitor before linking. Building or deploying a demo requires authorization.
 
 Add a [tool comparison](skills/github-publish/references/showcase.md#同类工具对比) when it helps readers choose. A routine file sync leaves it alone.
 
 ### Does the README need a demo?
 
-The skill [checks what readers still need to see](skills/github-publish/references/showcase.md#选择展示方式). If existing content or a reproducible example explains the result, it recommends no new media. A screenshot shows a layout, a short animation shows a drag or synchronized views, and a video suits continuous playback, captions or steps readers may need to pause.
+The skill [checks what readers still need to see](skills/github-publish/references/showcase.md#选择展示方式). If existing content or a reproducible example explains the result, it recommends no new demo media. A screenshot shows a layout, a short animation shows a drag or synchronized views, and a video suits continuous playback, captions or steps readers may need to pause.
 
 Ask for a recommendation alone or let the skill choose and [make a local preview](skills/github-publish/references/demo.md). Creation and publication require separate authorization. Syncing a repository, editing the README or cutting a release never automatically includes demo assets.
 
