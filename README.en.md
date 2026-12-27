@@ -63,7 +63,7 @@ The scripts use Python 3.10+ and Git. Install [Gitleaks from a trusted release](
 | [Prepare documentation](skills/github-publish/references/showcase.md) | Provide Chinese and English by default. Verify setup instructions, media and links. |
 | [Publish a release](skills/github-publish/references/release.md) | Review versions, notes, tag targets and attachments, then verify downloads. |
 
-Publication checks and video production run locally. Optional research reads public information only when permitted. Creating repositories, pushing changes or publishing releases requires authorization and a suitable GitHub connection or Git.
+Publication checks and demo creation run locally. Optional research reads public information only when permitted. Creating repositories, pushing changes or publishing releases requires authorization and a suitable GitHub connection or Git.
 
 ### How the README is organized
 
@@ -73,13 +73,13 @@ The [default layout](skills/github-publish/references/showcase.md#仓库首页) 
 
 When publishing a public project for the first time or updating its overview, the skill adds a [live demo link](skills/github-publish/references/showcase.md#在线体验) to each README by default if visitors can try a core feature in a browser. It verifies the demo as a visitor before linking. Building or deploying a demo requires authorization.
 
-For graphical apps, start with screenshots of the key screens. If screenshots are missing or outdated, it [suggests specific screens](skills/github-publish/references/showcase.md#截图建议) and explains why. Suggestions never block a sync. Capturing and publishing images each require authorization. For skills and command-line tools, show a reproducible input and its output.
-
 Add a [tool comparison](skills/github-publish/references/showcase.md#同类工具对比) when it helps readers choose. A routine file sync leaves it alone.
 
-### When to use video
+### Does the README need a demo?
 
-Use a reproducible example when the command and result tell the story. For gestures, drag-and-drop or motion, [request a local walkthrough](skills/github-publish/references/demo.md) if it helps. Recording and publishing are separate choices. Publishing a project, updating a README or cutting a release never automatically adds demo videos or animations. Specify which assets to share.
+The skill [checks what readers still need to see](skills/github-publish/references/showcase.md#选择展示方式). If existing content or a reproducible example explains the result, it recommends no new media. A screenshot shows a layout, a short animation shows a drag or synchronized views, and a video suits continuous playback, captions or steps readers may need to pause.
+
+Ask for a recommendation alone or let the skill choose and [make a local preview](skills/github-publish/references/demo.md). The browser can produce screenshots and animated WebP directly without FFmpeg. Creation and publication require separate authorization. Syncing a repository, editing the README or cutting a release never automatically includes demo assets.
 
 ## Example requests
 
@@ -93,7 +93,7 @@ New project overviews default to Simplified Chinese and English. Preserve existi
 
 ## Verify the scripts
 
-To include media tests, set `DEMO_FFMPEG` to the trusted executable’s absolute path and `DEMO_WEB_TEST=1` for browser tests. Check for skips when dependencies are missing.
+Set `DEMO_WEB_TEST=1` with Node.js, Playwright and Chromium to run the screenshot and animation tests independently. Video tests also need Pillow, a subtitle font, FFmpeg and FFprobe. Set `DEMO_FFMPEG` to the trusted FFmpeg executable’s absolute path. Check for skipped tests.
 
 Run from the repository root. Substitute `python3` if needed.
 

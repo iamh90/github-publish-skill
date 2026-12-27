@@ -10,10 +10,22 @@ import sys
 import tempfile
 
 from guard import allowed, look, regular, require, safe_rel
-from media import FPS, SIZE, binaries, clip_frames, encode, verify
+from media import FPS, SIZE, binaries, clip_frames, digest, encode, verify
 
 HERE = Path(__file__).resolve().parent
 INK, PANEL, TEAL, WHITE = '#0a1c2b', '#10283c', '#67edcf', '#f0f7fa'
+IMAGES = {'png': 'screenshot.png', 'webp': 'demo.webp'}
+
+
+def suggest(*, visual=False, motion=False, playback=False, covered=False, unsafe=False):
+    """Summarize the agent's observations, without reading or generating any assets."""
+    if unsafe or covered:
+        return 'none'
+    if playback:
+        return 'mp4'
+    if motion:
+        return 'webp'
+    return 'png' if visual else 'none'
 
 
 def text(value, limit=100):
@@ -43,7 +55,7 @@ def asset(root, name, suffixes):
     return p
 
 
-def plan(data, root, web=False):
+def plan(data, root, web=False, fmt='bundle'):
     require(isinstance(data, dict) and set(data) == ({'title', 'steps', 'page'} if web else {'title', 'steps'}),
             '请核对演示清单字段')
     text(data['title'], 48)
@@ -55,18 +67,25 @@ def plan(data, root, web=False):
         data['page'] = str(page)
     for item in steps:
         require(isinstance(item, dict), '分镜格式错误')
-        keys = {'click', 'fill', 'expect'} if web else {'file', 'start', 'command'}
+        keys = {'click', 'fill', 'drag', 'expect'} if web else {'file', 'start', 'command'}
         require(item.keys() <= keys | {'caption', 'seconds', 'focus'}, '无法识别分镜字段')
         text(item['caption'], 64)
         item['frames'] = round(seconds(item.get('seconds', 3), 1, 12) * FPS)
         if 'focus' in item:
+            require(fmt not in IMAGES, '原画截图和动图不叠加重点框，请移除 focus')
             f = item['focus']
             require(isinstance(f, list) and len(f) == 4
                     and all(type(n) in (int, float) and 0 <= n <= 1 for n in f)
                     and f[2] > 0 and f[3] > 0 and f[0]+f[2] <= 1 and f[1]+f[3] <= 1, '重点框超出画面')
         if web:
-            require(not ('click' in item and 'fill' in item), '每一步最多一个操作')
+            require(len(item.keys() & {'click', 'fill', 'drag'}) <= 1, '每一步最多一个操作')
             text(item['expect'])
+            if 'drag' in item:
+                drag = item['drag']
+                require(isinstance(drag, list) and len(drag) == 3
+                        and all(type(n) is int and abs(n) <= 1024 for n in drag[1:])
+                        and any(drag[1:]), '拖动需要选择器和非零的水平、垂直像素位移')
+                text(drag[0])
             if 'click' in item:
                 text(item['click'])
             if 'fill' in item:
@@ -76,6 +95,9 @@ def plan(data, root, web=False):
         else:
             src = asset(root, item['file'], {'.png', '.jpg', '.jpeg', '.webp', '.mp4', '.webm', '.txt'})
             ext = src.suffix.lower()
+            if fmt == 'webp':
+                require(ext == '.png' and src.stat().st_size <= 8 * 1024 * 1024,
+                        '直接制作动图请使用同尺寸的 PNG 截图，每张不超过 8 MiB')
             require('start' not in item or ext in ('.mp4', '.webm'), '只有视频支持剪辑起点')
             require('command' not in item or ext == '.txt', '命令文字只用于显示真实终端结果')
             if ext == '.txt':
@@ -84,9 +106,12 @@ def plan(data, root, web=False):
                 require(1 <= len(lines) <= 6, '每段显示 1–6 行关键终端输出')
                 item['lines'] = [text(s) for s in lines]
                 text(item['command'])
-            item['file'] = src
+            item['file'] = str(src) if fmt == 'webp' else src
             seconds(item.get('start', 0), 0, 3600)
     require(sum(s['frames'] for s in steps) <= FPS * 60, '短演示最长 60 秒')
+    if fmt == 'webp':
+        require(len(steps) > 1 or steps[0].keys() & {'drag', 'click', 'fill'},
+                '动图需要至少两处不同的画面，静态结果请用 png')
     return data
 
 
@@ -231,7 +256,7 @@ def frames(tools, data, font, index, step):
             clip.close()
 
 
-def capture(data, work):
+def browser_job(data, work):
     node = shutil.which('node')
     require(node and Path(node).resolve().parent != Path.cwd().resolve(), '需要可信的 Node.js 和 Playwright')
     request = json.dumps(data, ensure_ascii=False)
@@ -251,24 +276,66 @@ def capture(data, work):
                             cwd=work, capture_output=True, timeout=160, env=env)
     messages = {1: '请核对 Node.js 和 Playwright 模块', 20: '请核对浏览器绝对路径及 HTML 文件',
                 21: '无头浏览器启动失败', 22: '请核对离线页面及浏览器兼容性',
-                23: '步骤超时或截图失败', 24: '网页结果不符或触发了禁止的外部请求'}
+                23: '步骤超时或截图失败', 24: '网页结果不符或触发了禁止的外部请求',
+                25: '请检查图片尺寸、文件大小及浏览器 WebP 编解码支持',
+                26: '画面没有变化，请复核操作或改用截图'}
     require(result.returncode == 0, messages.get(result.returncode, '网页录制失败'))
-    for step, shots in zip(data['steps'], json.loads(result.stdout), strict=True):
+    return json.loads(result.stdout)
+
+
+def capture(data, work):
+    for step, shots in zip(data['steps'], browser_job(data, work), strict=True):
         require(len(shots) == step['frames'], '网页缺帧')
         step['capture'] = [asset(work, name, {'.png'}) for name in shots]
 
 
+def image_report(out, fmt, data=None):
+    name = IMAGES[fmt]
+    image = out / name
+    if data is None:
+        require(regular(image).st_nlink == 1 and image.is_file() and image.stat().st_size <= 8 * 1024 * 1024,
+                '图片文件异常')
+    info = browser_job({'format': fmt, 'output': name, 'source': data}, out)
+    return dict(info, format=fmt, result='local-review-required', sha256={name: digest(image)})
+
+
+def review(out, ffmpeg):
+    regular(out)
+    path = out / 'review.json'
+    require(regular(path).st_nlink == 1 and path.is_file() and path.stat().st_size < 65536,
+            '审核记录异常')
+    meta = json.loads(path.read_text(encoding='utf-8'))
+    require(isinstance(meta, dict), '请检查审核文件')
+    fmt = meta.get('format', 'bundle')
+    require(fmt in (*IMAGES, 'bundle', 'mp4'), '未知审核格式')
+    if fmt != 'bundle':
+        name = 'demo.mp4' if fmt == 'mp4' else IMAGES[fmt]
+        require({p.name for p in out.iterdir()} == {name, path.name}, '单项预览目录内容发生变化')
+        require(regular(out / name).st_nlink == 1 and (out / name).is_file()
+                and meta.get('sha256') == {name: digest(out / name)}, '素材已变化，请重新生成并复核')
+    report = (image_report(out, fmt) if fmt in IMAGES else
+              verify(binaries(ffmpeg), out, bundle=fmt == 'bundle'))
+    require(report == meta, '实际解码结果与审核记录不符')
+    return report
+
+
 def run(args):
-    tools = binaries(args.ffmpeg)
+    if args.mode == 'suggest':
+        require(not (args.out or args.plan or args.format or args.ffmpeg or args.font), '建议模式不读取清单或生成素材')
+        choice = suggest(**{key: getattr(args, key) for key in HINTS})
+        return {'result': 'suggestion-only', 'format': choice}
+    require(args.out and not any(getattr(args, key) for key in HINTS), '请指定 --out，判断条件仅用于 suggest')
+    fmt = args.format or 'bundle'
     out = args.out.absolute()
     require(out.parent.is_dir() and out.parent.resolve() == out.parent and not out.is_symlink(),
             '请指定独立、真实且已存在的父目录')
     if args.mode == 'verify':
-        regular(out)
-        regular(out / 'review.json')
-        return verify(tools, out)
+        require(not (args.plan or args.format), '验片时自动识别格式，请只给出目录')
+        return review(out, args.ffmpeg)
     require(not out.exists(), '输出目录已存在，请使用新路径')
     require((args.mode in ('web', 'render')) == bool(args.plan), '网页或剪辑模式需要 --plan')
+    require(fmt not in IMAGES or args.mode == 'web' or (fmt == 'webp' and args.mode == 'render'),
+            '截图仅适用于网页，直接制作动图需网页或 PNG 分镜')
     with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
         work = Path(tmp)
         if args.mode == 'sample':
@@ -277,26 +344,41 @@ def run(args):
             p = args.plan.absolute()
             require(regular(p).st_size < 65536 and p.resolve() == p and p.is_file()
                     and p.stat().st_nlink == 1, '清单过大或不是独立文件')
-            data = plan(json.loads(p.read_text(encoding='utf-8-sig')), p.parent, args.mode == 'web')
-            if args.mode == 'web':
-                capture(data, work)
-        chars = data['title'] + ''.join(s['caption'] + s.get('command', '') + ''.join(s.get('lines', []))
-                                        for s in data['steps'])
-        font = load_font(args.font, chars)
+            data = plan(json.loads(p.read_text(encoding='utf-8-sig')), p.parent, args.mode == 'web', fmt)
         result = work / 'ready'
         result.mkdir()
-        checked = encode(tools, result, data['steps'], lambda i, step: frames(tools, data, font, i, step))
-        report = verify(tools, result, data['steps'], checked)
+        if fmt in IMAGES:
+            report = image_report(result, fmt, data)
+        else:
+            tools = binaries(args.ffmpeg)
+            if args.mode == 'web':
+                capture(data, work)
+            chars = data['title'] + ''.join(s['caption'] + s.get('command', '') + ''.join(s.get('lines', []))
+                                            for s in data['steps'])
+            font = load_font(args.font, chars)
+            bundle = fmt == 'bundle'
+            checked = encode(tools, result, data['steps'], lambda i, step: frames(tools, data, font, i, step),
+                             bundle=bundle)
+            report = verify(tools, result, data['steps'], checked, bundle=bundle)
         (result / 'review.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
         require(not out.exists(), '输出位置已被占用')
         result.rename(out)
         return report
 
 
+HINTS = {'visual': '需要看实际界面', 'motion': '需要看短动作', 'playback': '需要连续播放、暂停或字幕',
+         'covered': '现有示例或素材已经讲清', 'unsafe': '无安全、可核实的展示材料'}
+
+
 if __name__ == '__main__':
-    cli = argparse.ArgumentParser(description='离线生成演示、动图、封面和字幕，需人工复核，不上传。')
-    cli.add_argument('mode', choices=['sample', 'render', 'web', 'verify'], help='实测样例、素材剪辑、隔离网页录制、验片')
-    cli.add_argument('--out', type=Path, required=True, help='新目录，验片时为现有目录')
+    cli = argparse.ArgumentParser(description='离线建议展示方式，按需制作和复核，不上传。')
+    cli.add_argument('mode', choices=['suggest', 'sample', 'render', 'web', 'verify'],
+                     help='只给建议、实测样例、素材剪辑、隔离网页实录、复核')
+    for key, label in HINTS.items():
+        cli.add_argument('--' + key, action='store_true', help='仅建议模式使用，' + label)
+    cli.add_argument('--out', type=Path, help='制作时为新目录，复核时为现有目录')
+    cli.add_argument('--format', choices=['png', 'webp', 'mp4', 'bundle'],
+                     help='单张网页截图、浏览器动图、无声视频或原版整套素材（兼容默认值）')
     cli.add_argument('--plan', type=Path, help='受信任的本地 JSON 分镜')
     cli.add_argument('--lang', default='zh', choices=['zh', 'en'], help='内置样例语言')
     cli.add_argument('--font', type=Path, help='本机字体绝对路径')

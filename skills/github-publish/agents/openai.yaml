@@ -1,4 +1,4 @@
 interface:
   display_name: "GitHub 项目发布"
-  short_description: "安全同步 GitHub 项目，默认中英文，参考官方和高星项目，核验发行版，视频按需制作与同步"
+  short_description: "安全同步 GitHub 项目，默认中英文，参考厂商与高星项目，核验发行版，按需选用截图、动图或视频"
   default_prompt: "请用 $github-publish 先在本地核对当前项目的待发布改动和隐私风险，不要上传。"

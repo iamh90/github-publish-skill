@@ -123,7 +123,7 @@ def captions(steps):
         pos = end
 
 
-def encode(tools, out, steps, generate):
+def encode(tools, out, steps, generate, *, bundle=True):
     from PIL import Image
     total = sum(step['frames'] for step in steps)
     mp4 = out / 'demo.mp4'
@@ -138,29 +138,35 @@ def encode(tools, out, steps, generate):
             # Pick up to four frames per step for a short, memory-bounded README preview.
             take = {max(0, int(step['frames'] * t) - 1) for t in (.25, .5, .75, 1)}
             for j, frame in enumerate(generate(i, step)):
-                if i == 0 and j == step['frames'] - 1:
+                if bundle and i == 0 and j == step['frames'] - 1:
                     frame.save(out / 'cover.png')
-                if j in take:
+                if bundle and j in take:
                     brief.append(frame.resize((800, 450), Image.Resampling.LANCZOS))
                 proc.stdin.write(frame.tobytes())
                 written += 1
     require(written == total, '实际帧数不符')
     result = inspect_video(tools, mp4, total)
+    if not bundle:
+        return result
     brief[0].save(out / 'demo.webp', format='WEBP', save_all=True, append_images=brief[1:],
                   loop=0, duration=min(500, 9000 // len(brief)), quality=84, method=3)
     (out / 'demo.srt').write_text(''.join(captions(steps)), encoding='utf-8')
     return result
 
 
-def verify(tools, out, steps=None, checked=None):
+def verify(tools, out, steps=None, checked=None, *, bundle=True):
     from PIL import Image
-    files = [out / ('demo.' + ext) for ext in ('mp4', 'webp', 'srt')] + [out / 'cover.png']
+    files = [out / 'demo.mp4']
+    if bundle:
+        files.extend([out / 'demo.webp', out / 'demo.srt', out / 'cover.png'])
     for path in files:
         require(regular(path).st_nlink == 1 and path.is_file(), '请检查输出文件')
     if steps is None:
         manifest = json.loads((out / 'review.json').read_text(encoding='utf-8'))
         require(manifest['sha256'] == {p.name: digest(p) for p in files}, '素材已变化，请重新生成并复核')
         checked = inspect_video(tools, files[0], manifest['frames'])
+    if not bundle:
+        return dict(checked, result='local-review-required', format='mp4', sha256={'demo.mp4': digest(files[0])})
     with Image.open(files[1]) as anim:
         require(anim.format == 'WEBP' and anim.n_frames >= 2 and anim.size == (800, 450), '动图无有效变化')
         for n in range(anim.n_frames):

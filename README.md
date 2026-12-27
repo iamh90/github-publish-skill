@@ -63,7 +63,7 @@ $skill-installer 请从 https://github.com/iamh90/github-publish-skill/tree/main
 | [整理项目首页](skills/github-publish/references/showcase.md) | 默认提供中英文说明，按需增加其他语言。核对安装步骤、素材与链接 |
 | [发布版本](skills/github-publish/references/release.md) | 检查版本、发行说明、标签对应的提交和附件摘要，发布后复核下载物 |
 
-发布检查和视频生成在本地运行。参考项目检索仅在允许时读取公开资料。实际创建仓库、推送或发版需要单独授权，由有权限的 GitHub 连接或 Git 完成。
+发布检查和演示制作在本地运行。参考项目检索仅在允许时读取公开资料。实际创建仓库、推送或发版需要单独授权，由有权限的 GitHub 连接或 Git 完成。
 
 ### 项目首页怎么排
 
@@ -73,13 +73,13 @@ $skill-installer 请从 https://github.com/iamh90/github-publish-skill/tree/main
 
 首次公开发布或整理首页时，适合在浏览器中试用的项目默认在各语言首页提供[在线体验入口](skills/github-publish/references/showcase.md#在线体验)。先以访客身份试用，再放链接。新建或部署体验站需要相应授权。
 
-有界面的产品优先展示关键页面截图。截图缺失或过时时，会[建议具体页面](skills/github-publish/references/showcase.md#截图建议)并说明理由。未经授权不会截图或上传，提醒也不会阻塞同步。技能和命令行工具则展示可以照做的输入和结果。
-
 整理首页时，可以按需加入[同类工具对比](skills/github-publish/references/showcase.md#同类工具对比)，说明各自适合什么场景。日常同步不会自动添加。
 
-### 什么时候用视频
+### 首页需要什么演示
 
-命令和结果能说清楚时，直接展示示例。拖放、手势或连续动效难以用静态图说明时，可以[按需制作演示](skills/github-publish/references/demo.md)。只有明确要求制作时才生成本地样片。发布项目、更新说明和发版都不会自动上传视频或动图，公开哪些素材由你指定。
+技能会根据实际功能和已有说明[判断读者还需要看什么](skills/github-publish/references/showcase.md#选择展示方式)。输入输出或已有内容足够时，不新增素材。看布局用截图，演示拖动或多端联动用短动图，需要暂停、字幕或连续观看时用视频。
+
+可以只要建议，也可以让技能选好后[在本地制作](skills/github-publish/references/demo.md)。网页截图和 WebP 动图用浏览器直接生成，无需 FFmpeg。制作和上传分别授权，更新仓库、整理首页或发版都不会自动附带素材。
 
 ## 常用请求
 
@@ -100,7 +100,7 @@ python -B skills/github-publish/scripts/publish.py --help
 python -B -m unittest discover -s skills/github-publish/tests -v
 ```
 
-指定环境变量 `DEMO_FFMPEG` 为可信编码器绝对路径，再设置 `DEMO_WEB_TEST=1` 可运行可选的视频和网页用例。缺少相应环境时会列出跳过项，不能视为完整通过。
+设置 `DEMO_WEB_TEST=1` 并准备 Node.js、Playwright 与 Chromium 可单独测试截图和动图。视频用例还需 Pillow、字幕字体、FFmpeg 和 FFprobe，将 `DEMO_FFMPEG` 设为可信 FFmpeg 绝对路径。缺少相应环境时检查跳过项。
 
 发布脚本帮助页列出 `init`、`export`、`check`、`record` 四个命令。测试使用虚构内容、临时目录和本地 Git 仓库，不向 GitHub 推送。运行环境需要允许创建硬链接和本地 Git 传输。
 
