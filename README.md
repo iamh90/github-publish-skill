@@ -87,6 +87,8 @@ $skill-installer 请从 https://github.com/iamh90/github-publish-skill/tree/main
 
 按[首页写作指引](skills/github-publish/references/showcase.md#仓库首页)，**先讲清核心卖点，再降低阅读成本。** 读者在看案例前就能知道项目解决谁的难题、有什么好处、为什么可信。用[常见任务](skills/github-publish/references/showcase.md#选择案例)证明效果，比如只分享说明文件，原图留在本机。先给结果，再给复现步骤。能同样证明效果时，选更短的例子。演示用虚构数据，避开私人经历和内部业务。发布前[逐个语言核对](skills/github-publish/references/showcase.md#读者检查)卖点、条件和演示是否符合实际版本。
 
+**不用展开也能判断是否成功。** 必要条件和风险放在操作前，预期结果和核对方法紧跟命令。只有少数读者需要、直接放进正文又会打断阅读的内容，例如完整排错日志，才考虑[折叠展示](skills/github-publish/references/showcase.md#哪些内容可以折叠)。
+
 首次发布项目或整理首页时，助手会沿用已有的[项目图标](skills/github-publish/references/showcase.md#项目图标)。缺图或你要求重绘时，按项目核心功能设计并在后台定稿。没有合适的图标技能时，当前智能体会直接编写 SVG 矢量代码。各语言共用一枚，无需逐稿确认。只检查时仅报告缺项，只预览时保留在本地。
 
 首次公开发布或整理首页时，适合在浏览器中试用的项目默认在各语言首页提供[在线体验入口](skills/github-publish/references/showcase.md#在线体验)。先以访客身份试用，再放链接。新建或部署体验站需要相应授权。
