@@ -23,13 +23,15 @@
 
 ## Local preview
 
-**Can you see exactly what would be shared without uploading anything?** After [installation](#install-in-codex), try this request in Codex from a project with a README.
+**How do you share a tool and keep your photos private?** Imagine a photo renaming project with a guide (`README.md`), a script (`rename.py`), original photos (`photos/`) and local settings (`.env`). Preview the guide on its own first. After [installation](#install-in-codex), try this in any project with a README.
 
 > Use $github-publish to preview the current project locally. Include only README.md. List the files and risks. Do not create a repository or upload anything.
 
 ![Export the selected README.md to a local copy, then preview it without uploading.](docs/preview.svg)
 
 The export creates a local copy containing just one file (`local-copy-only`). Checking that copy without a commit baseline returns `preview-only`. Nothing has been uploaded. Review the contents and confirm the scope before publishing.
+
+To include the script, preview `README.md` and `rename.py` together in a fresh directory. Review both files and check that `photos/` and `.env` stayed out of the copy before deciding whether to publish.
 
 **Existing repository.** Check what visitors can see without making changes.
 
@@ -77,13 +79,13 @@ Publication checks and demo creation run locally. Optional research reads public
 
 For icons, videos, screenshots, copy editing and translation, your agent selects [specialist skills](skills/github-publish/references/showcase.md#选择专业技能) available in the current session. When none fits, the agent handles that step itself. You can also ask it to handle a specific step directly. No extra skills are required.
 
-For example, a skill that translates Chinese into English can handle the English README while the agent prepares Korean. Both versions go through the same checks for commands, links and limitations. A review alone creates no assets. Finding a skill grants no permission to spend money, send files to a service or publish results.
+For example, a translation skill can draft the English guide while the agent checks filenames, links and the instruction to keep the preview local. A review alone creates no assets. Finding a skill grants no permission to spend money, send files to a service or publish results.
 
 ### How the README is organized
 
 For first public releases and README reviews, compare [official and highly starred community projects](skills/github-publish/references/benchmarks.md) in the same category. Check setup, first-run examples and limitations. Explain the choices that fit this project. Routine file syncs skip research.
 
-The [README guide](skills/github-publish/references/showcase.md#仓库首页) starts with who the project helps, the problem it solves and what changes for the reader. A short diagram can explain a decision or a fallback. Then a worked example shows the input, the result and any limits. Before publishing, the assistant [reviews each language](skills/github-publish/references/showcase.md#读者检查) with the examples and images hidden. The opening should still make sense on its own.
+The [README guide](skills/github-publish/references/showcase.md#仓库首页) starts with who the project helps, the problem it solves and what changes for the reader. A short diagram can explain a decision or a fallback. The [worked example](skills/github-publish/references/showcase.md#选择案例) uses a familiar task and fictional data, keeping the author’s personal routines and internal business out of the demo. Before publishing, the assistant [checks each language](skills/github-publish/references/showcase.md#读者检查) against the demo and the version it describes.
 
 For a first publication or an authorized README update, the assistant reuses the [project icon](skills/github-publish/references/showcase.md#项目图标). For a missing icon or a requested redesign, the design reflects the project’s core function. If no suitable icon skill is available, the agent draws it directly in SVG code. All languages use the same icon. You can ask to review the design first. A read-only check only flags a missing icon. Previews stay local.
 
@@ -105,9 +107,9 @@ Ask for a recommendation alone or let the skill choose and [make a local preview
 
 > Use $github-publish to sync this change to the existing repository. Group related changes into commits. Do not publish a release.
 
-> Use $github-publish to prepare a project overview in Chinese and English, add Korean and show me the result locally first.
+> Use $github-publish to revise the overview in each language. Pick a task a new user can try, explain what to do and what to expect, and show me the draft locally first.
 
-New project overviews default to Simplified Chinese and English. Preserve existing languages and links. Add languages during profile initialization with repeatable options such as `--language ko`. The agent handles each target language separately. The publishing script records language choices. A scoped file sync leaves unrelated documentation alone.
+New project overviews default to Simplified Chinese and English. Preserve existing languages and links. Repeat `--language` during profile initialization to add more languages. The agent handles each target language separately. The publishing script records language choices. A scoped file sync leaves unrelated documentation alone.
 
 ## Verify the scripts
 
