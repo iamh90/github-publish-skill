@@ -18,13 +18,13 @@
 ## What you can do
 
 - **Review files before sharing.** Check the file list in a separate copy. The scan flags possible secrets and personal information.
-- **Prepare the project page.** Write setup instructions and a working example in each language. Check links to images and documentation.
+- **Plan the README.** Choose sections for your audience, write examples and setup instructions in each language, and check image and documentation links.
 - **Update a repository.** Review added, changed and deleted files against the current branch. Conflicts and possible accidental deletions pause the update for review.
 - **Publish a release.** Prepare release notes and check the tag and assets. After publication, verify the files on GitHub and the downloads.
 
 ## Local preview
 
-You wrote a script to rename photos in bulk. Your test photos live in the same folder. To share only the script and its guide, [install the skill](#install-in-codex) and try this in Codex.
+You want to publish a photo renaming script, but the project also contains personal photos and local settings. [Install the skill](#install-in-codex) to preview exactly which files the copy will contain.
 
 > Use $github-publish to preview only README.md and rename.py. Show the file list and scan results. Do not create a repository or upload anything.
 
@@ -52,6 +52,10 @@ For secret scanning, we recommend installing [Gitleaks from its official release
 
 > Use $github-publish to check the installation instructions, latest release and download links against the public source. Report any differences without changing anything.
 
+**Get an outline only**
+
+> Use $github-publish to outline a README for developers using this library. Start with a minimal call and its expected output. Return just the outline. Don’t edit or upload files.
+
 **Update the documentation**
 
 > Use $github-publish to update the Chinese and English project descriptions. Keep the current icon, include an example a new user can try and show me a local draft first.
@@ -74,6 +78,7 @@ For an approved commit, [reviewing the diff](https://git-scm.com/docs/git-diff),
 
 New project guides default to Simplified Chinese and English. Repeat `--language` during setup to add more languages. Existing languages and links stay in place. The agent translates the text and the script records the language choices. Syncing specific files leaves other documents unchanged.
 
+- [Choose sections](skills/github-publish/references/showcase.md#按项目选择首页栏目) to fit the project. Combine, reorder or omit them as needed. For a small tool, a single command and its output can double as the quick start and example. You can also request a review or rewrite of just one section.
 - The [project overview](skills/github-publish/references/showcase.md#仓库首页) can include a quick start, an example and a verified [live demo](skills/github-publish/references/showcase.md#在线体验). Building or deploying a demo site requires permission.
 - [Local checks](skills/github-publish/references/local.md#首页自动回归检查) block empty READMEs and links that clearly point to missing local guides or images in a complete commit. The agent also checks commands, translations and results.
 
