@@ -87,7 +87,7 @@ For first public releases and README reviews, compare [official and highly starr
 
 The [README guide](skills/github-publish/references/showcase.md#仓库首页) puts **the main benefit first, then ease of reading**. Explain who the project helps, what changes and why the reader can trust that claim. Prove it with a [familiar task](skills/github-publish/references/showcase.md#选择案例), such as sharing a guide while keeping the original photos on your computer. Show the result before the steps. When two examples make the point equally well, use the shorter one. Use fictional data and leave out private routines and internal work. Before publishing, [check each language](skills/github-publish/references/showcase.md#读者检查) against the actual version, including requirements and demo results.
 
-**Readers can check success without an extra click.** Put requirements and warnings before an action, then show the expected result and how to verify it right below the command. [Collapsible sections](skills/github-publish/references/showcase.md#哪些内容可以折叠) work best for optional material that would interrupt most readers, such as a long diagnostic log.
+**Catch README regressions before publishing.** The [local check](skills/github-publish/references/local.md#首页自动回归检查) blocks a candidate when it detects that a translation hides the expected output or a local image link points to a missing file. If wording changes, the agent checks the meaning and the rendered page. Show requirements and warnings before an action. Put the expected result and verification steps right after the command. Only [collapse optional logs](skills/github-publish/references/showcase.md#哪些内容可以折叠) when they interrupt the instructions.
 
 For a first publication or an authorized README update, the assistant reuses the [project icon](skills/github-publish/references/showcase.md#项目图标). For a missing icon or a requested redesign, the design reflects the project’s core function. If no suitable icon skill is available, the agent draws it directly in SVG code. All languages use the same icon. You can ask to review the design first. A read-only check only flags a missing icon. Previews stay local.
 
@@ -111,7 +111,7 @@ Ask for a recommendation alone or let the skill choose and [make a local preview
 
 > Use $github-publish to revise the overview in each language. Pick a task a new user can try, explain what to do and what to expect, and show me the draft locally first.
 
-New project overviews default to Simplified Chinese and English. Preserve existing languages and links. Repeat `--language` during profile initialization to add more languages. The agent handles each target language separately. The publishing script records language choices. A scoped file sync leaves unrelated documentation alone.
+New project overviews default to Simplified Chinese and English. Preserve existing languages and links. Repeat `--language` during profile initialization to add more languages. The agent handles each target language separately. The script records language choices and checks existing guides without adding or deleting translations. A scoped file sync leaves unrelated documentation alone.
 
 ## Verify the scripts
 

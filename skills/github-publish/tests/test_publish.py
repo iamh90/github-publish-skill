@@ -67,6 +67,131 @@ class Publish(unittest.TestCase):
     def check(self, *args, rc=0):
         return self.call('check', '--tree', self.tree, *args, rc=rc)
 
+    def test_reader_blocks_only_hidden_essentials(self):
+        path = self.tree / 'README.md'
+        for label, content in [
+            ('如何核对这次运行', '对照两次校验值，两者应当相同。'),
+            ('How to verify your run', 'The checksums should match.'),
+            ('실행 결과 확인하기', '두 값이 일치해야 합니다.'),
+            ('More', 'Warning: this will overwrite your backup.'),
+            ('注意事项', '必要步骤：先安装运行环境。'),
+            ('More', 'Expected output: done'),
+            ('상세 정보', '필수 조건: Python 3'),
+        ]:
+            with self.subTest(label=label):
+                path.write_text('# Demo\n~~~sh\nrun\n~~~\n<DETAILS\n class="a"><summary>'
+                                + label + '</summary>\n' + content + '\n</details>', encoding='utf8')
+                report = self.check(rc=2)
+                self.assertIn('README.md', report['reason'])
+                self.assertIn('折叠', report['reason'])
+                self.assertNotIn(content, report['reason'])
+
+    def test_reader_preserves_legitimate_alternatives(self):
+        path = self.tree / 'README.md'
+        for body in [
+            '运行后会看到绿色对勾。',
+            '<details open><summary>Expected output</summary>Done</details>',
+            '<details><summary>Expected output: Done</summary>Diagnostic log</details>',
+            'Expected output: Done\n<details><summary>Full log</summary>\n'
+            '~~~text\nExpected output: Done\n~~~\n</details>',
+            'Expected output: Done\n<details><summary>Expected output</summary>Done</details>',
+            '`<details><summary>Warning</summary>item</details>`',
+            '<!-- <details><summary>Warning</summary>item</details> -->',
+            '```html\n<details><summary>Warning</summary>item</details>\n```',
+            '    <details><summary>Warning</summary>item</details>',
+            '~~~sh\ncat README.md\n~~~\n<details><summary>完整排错日志</summary>'
+            '\n~~~text\nWarning: sample only\n~~~\n</details>',
+        ]:
+            with self.subTest(body=body):
+                path.write_text('# Demo\n' + body, encoding='utf8')
+                self.assertIn('README.md', self.check()['readmes'])
+        path.write_text('<details><summary>More</summary>Unclear</details>')
+        self.assertIn('折叠', ' '.join(self.check()['review']))
+
+    def test_reader_rechecks_record_and_translations(self):
+        page = self.tree / 'README.ko.md'
+        page.write_text('실행 결과 확인하기\n두 값이 일치해야 합니다.', encoding='utf8')
+        base = self.commit()
+        token = self.check('--base', 'new', rc=3)['fingerprint']
+        page.write_text('<details open><summary>Info</summary><details>'
+                        '<summary>실행 결과 확인하기</summary>두 값을 비교하세요.</details></details>', encoding='utf8')
+        head = self.commit()
+        for flags in [[], ['--full'], ['--reviewed', token]]:
+            self.assertIn('README.ko.md', self.check('--base', base, *flags, rc=2)['reason'])
+        report = self.call('record', '--tree', self.tree, '--base', base, '--reviewed', token,
+                           '--observed-repo', REPO, '--observed-visibility', 'public', '--observed', head, rc=2)
+        self.assertIn('折叠', report['reason'])
+        self.assertIsNone(self.config()['last'])
+
+    def test_reader_local_links_and_missing_content(self):
+        path = self.tree / 'README.md'
+        path.write_text('<!-- Placeholder -->')
+        self.assertIn('README.md', self.check(rc=2)['reason'])
+        path.write_text('[English](./README.en.md#demo)\n![Example](docs/shot.png)')
+        self.assertIn('引用', ' '.join(self.check()['review']))
+        self.commit()
+        self.assertIn('引用', self.check('--base', 'new', rc=2)['reason'])
+        (self.tree / 'README.en.md').write_text('## Hello\n[Back](README.md)')
+        (self.tree / 'docs').mkdir()
+        (self.tree / 'docs/shot.png').write_bytes(b'\0image')
+        path.write_text('<a href="README.en.md">English</a>\n![A](docs/shot.png)'
+                        '\n[external](https://example.org/README.fr.md)\n`[text](README.es.md)`')
+        head = self.commit()
+        self.check('--base', head, rc=3)
+        (self.tree / 'docs/shot.png').unlink()
+        self.commit()
+        self.assertIn('引用', self.check('--base', head, rc=2)['reason'])
+
+    def test_reader_reviews_rewording_instead_of_pinning_copy(self):
+        page = self.tree / 'README.md'
+        page.write_text('# Demo\n```sh\nrun\n```\nExpected output: Done')
+        base = self.commit()
+        page.write_text('# Demo\n```sh\nrun\n```\nLook for a green tick.')
+        self.commit()
+        report = self.check('--base', base, rc=3)
+        self.assertTrue(any('README.md' in s and '结果' in s for s in report['review']))
+        self.check('--base', base, '--reviewed', report['fingerprint'])
+        page.write_text('# Demo\n```sh\nrun\n```')
+        self.commit()
+        self.assertIn('结果', ' '.join(self.check('--base', base, '--linear', rc=3)['review']))
+
+    def test_reader_compares_steps_without_locking_layout(self):
+        path = self.tree / 'README.md'
+        detail = '<details><summary>Expected output</summary><pre>OK</pre></details>'
+        for prefix in ['# Demo\n', 'Expected output: One\n~~~sh\nrun second\n~~~\n']:
+            path.write_text(prefix + detail, encoding='utf8')
+            self.assertIn('折叠', self.check(rc=2)['reason'])
+        for text in [detail + '\nExpected output: OK',
+                     '<details><summary>Optional troubleshooting</summary>Warning: demo log</details>',
+                     '预期输出为 OK。\n<details><summary>预期输出</summary>OK</details>']:
+            path.write_text(text, encoding='utf8')
+            self.assertEqual(self.check()['result'], 'preview-only')
+
+    def test_reader_compares_peers_without_imposing_language_defaults(self):
+        path = self.tree / 'README.md'
+        path.write_text('Expected output: Done', encoding='utf8')
+        self.assertFalse(any('译文' in item for item in self.check()['review']))
+        page = self.tree / 'README.ko.md'
+        page.write_text('### 체험\nWelcome!', encoding='utf8')
+        self.assertTrue(any('README.ko.md' in item and '译文' in item for item in self.check()['review']))
+        page.write_text('실행 결과: Done', encoding='utf8')
+        self.assertFalse(any('译文' in item for item in self.check()['review']))
+        page.write_bytes(b'\xff\xfe')
+        self.assertIn('解析范围', ' '.join(self.check()['review']))
+
+    def test_reader_rechecks_links_with_cached_homepage(self):
+        img = self.tree / 'shot.png'
+        img.write_bytes(b'\0image')
+        (self.tree / 'README.md').write_text('# Example\n![A](shot.png)')
+        first = self.commit()
+        report = self.check('--base', 'new', rc=3)
+        self.call('record', '--tree', self.tree, '--base', 'new', '--reviewed', report['fingerprint'],
+                  '--observed-repo', REPO, '--observed-visibility', 'public', '--observed', first)
+        img.unlink()
+        self.commit()
+        self.assertIn('图片引用', self.check('--base', first, rc=2)['reason'])
+        self.assertEqual(self.config()['last']['commit'], first)
+
     def test_export_is_opt_in(self):
         self.assertEqual([p.name for p in self.tree.iterdir()], ['README.md'])
         self.assertEqual(self.check()['result'], 'preview-only')

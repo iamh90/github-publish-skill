@@ -11,6 +11,7 @@ import sys
 import tempfile
 import zipfile
 
+from readme import MAX_PAGE, baseline_signals, check_readmes, is_readme
 from guard import allowed, leaks, look, regular, require, safe_rel, scan, selected
 
 
@@ -162,7 +163,30 @@ def committed(tree, hashes, base, terms, review, linear, product, tools):
         require(h.hexdigest() == oid and current.hexdigest() == hashes[key],
                 '内容与提交不同，检查未提交修改、过滤器或换行转换：' + key)
     history = check_history(tree, head, base, linear, tracked, product, terms, review, tools)
-    return head, history
+    return head, history, tracked
+
+
+def prior_readmes(tree, base, tracked):
+    """Use the verified parent tree, not a mutable working directory or an old profile."""
+    if not base or base == 'new':
+        return {}
+    prior = {}
+    for row in git(tree, 'ls-tree', '-rz', '--full-tree', base).split(b'\0'):
+        if not row:
+            continue
+        spec, path = row.split(b'\t', 1)
+        key = path.decode()
+        if not is_readme(key):
+            continue
+        mode, kind, oid = spec.split()
+        if tracked.get(key) == oid.decode():
+            continue
+        prior[key] = None
+        if key not in tracked or kind != b'blob' or mode not in (b'100644', b'100755'):
+            continue
+        if int(git(tree, 'cat-file', '-s', oid.decode())) <= MAX_PAGE:
+            prior[key] = baseline_signals(git(tree, 'cat-file', 'blob', oid.decode()))
+    return prior
 
 
 def run(a):
@@ -247,7 +271,8 @@ def run(a):
     previous = last.get('files', {})
     # Only trust an already recorded baseline in the private profile. Rehash every file.
     policy = sha(encode([sha(Path(__file__).read_bytes()),
-                         sha(Path(__file__).with_name('guard.py').read_bytes()), str(src)]))
+                         sha(Path(__file__).with_name('guard.py').read_bytes()),
+                         sha(Path(__file__).with_name('readme.py').read_bytes()), str(src)]))
     reuse = previous if (not a.full and a.base and a.base == last.get('commit') and not terms
                          and last.get('policy') == policy) else {}
     hashes = scan(dst, files, terms, review, previous=reuse, tools=tools)
@@ -256,12 +281,13 @@ def run(a):
     if attachments:
         require(all('/' not in name for name in attachments), '附件应放在同一层目录')
         review.add('核对所有下载文件、签名与内容')
-    head, history = None, None
+    head, history, tracked = None, None, {}
     if a.base:
         require(a.base == 'new' or re.fullmatch('[0-9a-f]{40}(?:[0-9a-f]{24})?', a.base),
                 '基线应为完整提交号或 new')
         require(not (a.base == 'new' and p.get('last')), '已有发布记录，禁止重建根提交')
-        head, history = committed(dst, hashes, a.base, terms, review, a.linear, product, tools)
+        head, history, tracked = committed(dst, hashes, a.base, terms, review, a.linear, product, tools)
+    readmes = check_readmes(dst, hashes, prior_readmes(dst, a.base, tracked), bool(head), review)
     scanners = [leaks(root, a.require_scanner) for root in roots]
     if 'unavailable' in scanners:
         review.add('未执行 Gitleaks，请检查风险并使用适用的补充扫描')
@@ -283,10 +309,10 @@ def run(a):
     manifest = dict(repo=p['repo'], visibility=p['visibility'], scope=p['scope'],
                     commit=head, files=hashes, policy=policy if not terms else None)
     fingerprint = sha(encode([manifest, history, a.linear, a.full, a.base, a.tag, attachments, text_sha, scanners, sorted(review),
-                              sha(encode(terms)), sha(original)]))
+                              sha(encode(terms)), sha(original), policy, readmes]))
     report = dict(repo=p['repo'], visibility=p['visibility'], scope=p['scope'], commit=head,
                   languages=p.get('languages') or ['zh-CN', 'en'], delta=diff, history=history,
-                  reused=reused, assets=attachments, review=sorted(review), gitleaks=scanners,
+                  readmes=readmes, reused=reused, assets=attachments, review=sorted(review), gitleaks=scanners,
                   fingerprint=fingerprint, tag=a.tag, text_sha256=text_sha)
     if a.reviewed:
         require(head and a.reviewed == fingerprint, '内容、提交、配置或检查结果已改变，重新检查')
