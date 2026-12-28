@@ -2,7 +2,7 @@
 
 <h1 align="center">GitHub 项目发布</h1>
 
-<p align="center">想公开项目，又怕把私有文件一起传上去？用 Codex 先在本地核对要分享的内容，发布后再检查访客能看到什么。</p>
+<p align="center">想把工具发到 GitHub，又怕把私人文件一起传上去？</p>
 
 <p align="center">
   <a href="#安装到-codex"><img alt="Codex Skill" src="https://img.shields.io/badge/Codex-Skill-156f68"></a>
@@ -11,27 +11,31 @@
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-555c82"></a>
 </p>
 
-<p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
+<p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a> · <a href="README.ko.md">한국어</a></p>
 
 <p align="center"><strong><a href="#安装到-codex">安装</a></strong> · <a href="#本地预览">本地预览</a> · <a href="#首页需要什么演示">演示素材</a> · <a href="skills/github-publish/SKILL.md">发布流程</a> · <a href="https://github.com/iamh90/github-publish-skill/issues">反馈</a></p>
 
-## 可以帮你做什么
-
-- **从私人项目里选出能公开的部分。** 按清单生成独立副本，保留原项目，不带入私人提交历史。上传前先看敏感信息检查结果。
-- **让访客看懂项目为什么值得用。** 先讲清最有用的地方，再用常见任务展示实际效果。每种语言都保留影响试用的条件。
-- **核对实际发布结果。** 对照远端分支检查差异，按授权同步后回读文件。发布新版本时，另外核验下载入口。
+在 Codex 里选好文件，发布技能会把它们复制到独立目录。上传前，你可以先核对文件清单和敏感信息提示。
 
 ## 本地预览
 
-**想分享照片改名工具，又怕把原图一起传上去？** 假设说明 `README.md` 、脚本 `rename.py` 、原图目录 `photos/` 和本地配置 `.env` 都在一个项目里。先试试只选说明文件。[安装技能](#安装到-codex)后，在有 README.md 的项目里向 Codex 提出下面的请求。
+分享照片批量改名工具时，你只选了说明和脚本。**分享副本里就只有这两个文件，原图和本地配置都留在电脑上。**
 
-> 用 $github-publish 在本地预览当前项目，只选 README.md。列出准备上传的文件和风险，不要建仓或上传。
+[安装技能](#安装到-codex)后，可以在示例项目里这样告诉 Codex。
 
-[查看本地预览的步骤图](docs/preview.svg)
+> 用 $github-publish 在本地预览，只选 README.md 和 rename.py。列出文件和风险，不建仓、不上传。
 
-导出结果（ `local-copy-only` ）应当只有 `README.md` 这 1 个文件。没有指定提交基线时，检查结果为仅预览（ `preview-only` ）。这两步都不会上传文件。
+核对副本里只有 `README.md` 和 `rename.py` ，没有原图目录 `photos/` 和配置文件 `.env` 。导出结果 `local-copy-only` 表示只生成本地副本。未指定提交基线时，检查结果为 `preview-only` （仅预览）。
 
-准备把脚本也分享出去时，把清单改为 `README.md` 和 `rename.py` ，在新目录再预览一次。核对这两个文件的内容，确认副本中没有 `photos/` 和 `.env` ，再决定是否发布。
+**公开前还要看文件内容。** 扫描不会自动删除脚本里写着的密钥或私人信息。确认内容适合公开，再决定是否上传。
+
+手边只有说明文件，也可以[只预览 README.md](docs/preview.svg)。
+
+## 可以帮你做什么
+
+- **决定发什么。** 按清单准备独立副本，原项目和私人提交历史留在本机。
+- **让访客看懂为什么值得用。** 先回答他们最担心的问题，再用一个短案例展示结果。各语言都保留必要条件。
+- **确认实际发了什么。** 获准同步后，从 GitHub 读回提交和文件。发版时另外核验下载入口。
 
 **已有公开仓库**　也可以只核对访客看到的内容。
 
@@ -85,7 +89,7 @@ $skill-installer 请从 https://github.com/iamh90/github-publish-skill/tree/main
 
 首次公开发布或整理首页时，按项目类型查阅[厂商官方和高星社区项目](skills/github-publish/references/benchmarks.md)。核实同类产品如何展示安装、第一次使用和限制，说明采纳了哪些做法。日常文件同步保持原样。
 
-按[首页写作指引](skills/github-publish/references/showcase.md#仓库首页)，**先讲清核心卖点，再降低阅读成本。** 读者在看案例前就能知道项目解决谁的难题、有什么好处、为什么可信。用[常见任务](skills/github-publish/references/showcase.md#选择案例)证明效果，比如只分享说明文件，原图留在本机。先给结果，再给复现步骤。能同样证明效果时，选更短的例子。演示用虚构数据，避开私人经历和内部业务。发布前[逐个语言核对](skills/github-publish/references/showcase.md#读者检查)卖点、条件和演示是否符合实际版本。
+按[首页写作指引](skills/github-publish/references/showcase.md#仓库首页)，先判断用户最想解决什么，再挑[一个短案例](skills/github-publish/references/showcase.md#选择案例)证明。用户怕误传照片，就让他看见分享副本里到底有哪些文件。只说少点了几次鼠标，无法打消这个顾虑。能证明同一结果时选更简单的例子，细节留给想复现的人。用虚构资料，避开私人经历和内部业务。发布前[逐个语言核对](skills/github-publish/references/showcase.md#读者检查)结果、条件和实际版本。
 
 **发布前自动复查首页。** 删了配图却留着引用，[本地检查](skills/github-publish/references/local.md#首页自动回归检查)会拦住这次发布。译文换了说法，智能体会核对读者能否看懂并完成操作。必要条件和风险放在操作前，预期结果和核对方法紧跟命令。结果已经写清楚，就可以[折叠可选的长日志](skills/github-publish/references/showcase.md#哪些内容可以折叠)，无需为通过检查改成固定句式。
 
@@ -109,7 +113,7 @@ $skill-installer 请从 https://github.com/iamh90/github-publish-skill/tree/main
 
 > 用 $github-publish 把这次修改同步到已有仓库，按实际用途分组提交，不发新版。
 
-> 用 $github-publish 整理各语言的项目介绍。挑一个新用户能照着做的例子，写清操作和预期结果，先在本地给我看。
+> 用 $github-publish 整理各语言的项目介绍。用一个短例子回答用户最担心的问题，写清怎么验证，先在本地给我看。
 
 首次发布或整理介绍时，默认准备简体中文和英文，保留已有语言及入口。新配置可重复使用 `--language` 指定其他语言。翻译按目标语言分别处理。脚本记录语言选择并检查现有说明，不自动增删译文。仅同步指定文件时保留其他文档。
 
@@ -117,7 +121,7 @@ $skill-installer 请从 https://github.com/iamh90/github-publish-skill/tree/main
 
 可用[技能选择用例](skills/github-publish/tests/skill-selection.md)检查当前智能体怎样分工。以下脚本测试单独验证本地工具。
 
-在仓库根目录运行。系统将 Python 3 命名为 `python3` 时，替换命令中的 `python`。
+在仓库根目录运行。完整的提交历史测试需要在 PATH 中找到上面的 Gitleaks。系统将 Python 3 命名为 `python3` 时，替换命令中的 `python`。
 
 ```sh
 python -B skills/github-publish/scripts/publish.py --help
