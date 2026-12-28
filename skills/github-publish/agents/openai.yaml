@@ -1,4 +1,4 @@
 interface:
   display_name: "GitHub 项目发布"
-  short_description: "安全发布 GitHub 项目，默认中英文，按需选用已有技能制作图标、视频、截图，优化和翻译文案"
+  short_description: "在本地预览要分享的文件，整理项目说明，发布后核对仓库与下载包"
   default_prompt: "请用 $github-publish 先在本地核对当前项目的待发布改动和隐私风险，不要上传。"

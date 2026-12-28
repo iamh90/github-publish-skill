@@ -2,7 +2,7 @@
 
 <h1 align="center">GitHub 项目发布</h1>
 
-<p align="center">想把工具发到 GitHub，又怕把私人文件一起传上去？</p>
+<p align="center">在 Codex 中发布和更新 GitHub 项目。你可以只分享选中的文件，把其他资料和原始提交记录留在本机。</p>
 
 <p align="center">
   <a href="#安装到-codex"><img alt="Codex Skill" src="https://img.shields.io/badge/Codex-Skill-156f68"></a>
@@ -15,131 +15,102 @@
 
 <p align="center"><strong><a href="#安装到-codex">安装</a></strong> · <a href="#本地预览">本地预览</a> · <a href="#首页需要什么演示">演示素材</a> · <a href="skills/github-publish/SKILL.md">发布流程</a> · <a href="https://github.com/iamh90/github-publish-skill/issues">反馈</a></p>
 
-在 Codex 里选好文件，发布技能会把它们复制到独立目录。上传前，你可以先核对文件清单和敏感信息提示。
+## 可以用它做什么
+
+- **检查待发布的文件**　生成独立副本，核对文件清单，查找可能泄露的密钥或个人信息。
+- **整理项目首页**　编写多语言说明，补充安装步骤和使用示例，检查图片和文档链接。
+- **更新已有仓库**　对照 GitHub 上的版本，列出新增、修改和删除的文件。遇到冲突或疑似误删时先暂停同步。
+- **发布新版本**　整理发行说明，核对版本标签和附件。发布后，检查访客能下载的文件是否与本地一致。
 
 ## 本地预览
 
-分享照片批量改名工具时，你只选了说明和脚本。**分享副本里就只有这两个文件，原图和本地配置都留在电脑上。**
+照片改名脚本和测试照片放在同一个项目里。只想分享脚本和说明时，[安装技能](#安装到-codex)后可以这样试。
 
-[安装技能](#安装到-codex)后，可以在示例项目里这样告诉 Codex。
+> 用 $github-publish 只在本地预览 README.md 和 rename.py，列出检查结果，不建仓、不上传。
 
-> 用 $github-publish 在本地预览，只选 README.md 和 rename.py。列出文件和风险，不建仓、不上传。
+**预览结果**　副本里只有 `README.md` 和 `rename.py` 。照片目录 `photos/` 和配置文件 `.env` 都留在原项目里。
 
-核对副本里只有 `README.md` 和 `rename.py` ，没有原图目录 `photos/` 和配置文件 `.env` 。导出结果 `local-copy-only` 表示只生成本地副本。未指定提交基线时，检查结果为 `preview-only` （仅预览）。
+扫描会提示风险，文件内容保持原样。发布前，请确认说明和脚本里没有私人信息或密钥。
 
-**公开前还要看文件内容。** 扫描不会自动删除脚本里写着的密钥或私人信息。确认内容适合公开，再决定是否上传。
-
-手边只有说明文件，也可以[只预览 README.md](docs/preview.svg)。
-
-## 可以帮你做什么
-
-- **决定发什么。** 按清单准备独立副本，原项目和私人提交历史留在本机。
-- **让访客看懂为什么值得用。** 先回答他们最担心的问题，再用一个短案例展示结果。各语言都保留必要条件。
-- **确认实际发了什么。** 获准同步后，从 GitHub 读回提交和文件。发版时另外核验下载入口。
-
-**已有公开仓库**　也可以只核对访客看到的内容。
-
-> 用 $github-publish 只读检查当前项目的 GitHub 首页。核对安装说明、最新发行版和下载链接，列出与公开源码不一致的地方，不做修改。
-
-## 什么时候需要发布技能
-
-**只同步已经审核的提交，直接用 Git 更省事。** 第一次公开私人项目中的部分文件时，可以让 Codex 帮你整理、检查和发布。
-
-| 直接用 Git | Git + [发布技能](skills/github-publish/SKILL.md) |
-| --- | --- |
-| 建新仓库，逐项暂存文件 | 按清单导出文件，不带入原提交历史 |
-| 查看[暂存差异](https://git-scm.com/docs/git-diff/zh_HANS-CN)，可另配扫描器 | 用内置规则检查敏感内容，Gitleaks 可用时自动运行 |
-| 自行编写和翻译 README | 默认起草中英文说明，核对示例和链接 |
-| 指定提交和分支后[推送](https://git-scm.com/docs/git-push/zh_HANS-CN) | 复查内容与已审版本是否一致，获授权后推送 |
-| 比对[远端提交](https://git-scm.com/docs/git-ls-remote/zh_HANS-CN)，查看首页 | 核对提交、文件和首页，确认后登记 |
-
-已有 [Git 钩子](https://git-scm.com/book/zh/v2/自定义-Git-Git-钩子)或自动化流程时，部分检查可能已经覆盖。两种方式都需要你判断哪些内容可以公开。
+[查看只导出说明文件的步骤图](docs/preview.svg) · [本地检查方法](skills/github-publish/references/local.md)
 
 ## 安装到 Codex
 
-先阅读 [技能说明](skills/github-publish/SKILL.md) 和 [本地检查方法](skills/github-publish/references/local.md)。在提供 [技能安装器](https://developers.openai.com/codex/skills/) 的 Codex 中输入
+需要 Python 3.10 或更高版本和 Git。先阅读[技能说明](skills/github-publish/SKILL.md)。如果 Codex 提供[技能安装器](https://developers.openai.com/codex/skills/)，可用下面的指令安装。
 
 ```text
 $skill-installer 请从 https://github.com/iamh90/github-publish-skill/tree/main/skills/github-publish 安装这个技能。
 ```
 
-也可以将 [github-publish 文件夹](skills/github-publish) 整个复制到宿主的技能目录，保留同名目录和其中的许可证。已有同名技能时先核对差异。重启 Codex 后用 `$github-publish` 调用。
+也可以把 [github-publish 文件夹](skills/github-publish)连同许可证一起复制到技能目录。已有同名技能时，先核对差异。重启 Codex 后，输入 `$github-publish` 即可选择这个技能。
 
-脚本使用 Python 3.10 或更高版本和 Git。建议从 [Gitleaks 官方发行页](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1) 获取可信的扫描工具，并确保能从 PATH 找到它。仓库不包含扫描器或 GitHub 登录凭据。
-
-## 选择操作范围
-
-| 你想做什么 | 技能会核对什么 |
-| --- | --- |
-| [检查已有仓库](skills/github-publish/references/github.md) | 账号和可见性、默认分支、公开提交、标签、发行版、附件与自动化 |
-| [准备首次公开](skills/github-publish/references/local.md) | 仅复制清单内的文件，在独立目录检查内容与提交，不带入原 Git 历史 |
-| [同步改动](skills/github-publish/references/github.md) | 核对实际分支与改动，复用已审文件的检查结果，提醒误删和远端冲突 |
-| [整理项目首页](skills/github-publish/references/showcase.md) | 默认提供中英文说明，按需增加其他语言。核对安装步骤、素材与链接 |
-| [发布版本](skills/github-publish/references/release.md) | 检查版本、发行说明、标签对应的提交和附件摘要，发布后复核下载物 |
-
-发布检查和演示制作在本地运行。参考项目检索仅在允许时读取公开资料。实际创建仓库、推送或发版需要单独授权，由有权限的 GitHub 连接或 Git 完成。
-
-### 谁来制作发布内容
-
-图标设计、视频制作、截图、文案优化和翻译都由当前智能体按需处理。它会从当前会话能用的[专业技能](skills/github-publish/references/showcase.md#选择专业技能)里逐项选用，没有合适的就自己完成。你可以指定某一步由智能体直接做，无需另外安装技能。
-
-例如，翻译技能负责英文说明，当前智能体核对示例中的文件名、链接和“不上传”这一限制。只要求检查时不会制作素材，也不会因为发现某个技能就付费、外发文件或上传结果。
-
-### 项目首页怎么排
-
-首次公开发布或整理首页时，按项目类型查阅[厂商官方和高星社区项目](skills/github-publish/references/benchmarks.md)。核实同类产品如何展示安装、第一次使用和限制，说明采纳了哪些做法。日常文件同步保持原样。
-
-按[首页写作指引](skills/github-publish/references/showcase.md#仓库首页)，先判断用户最想解决什么，再挑[一个短案例](skills/github-publish/references/showcase.md#选择案例)证明。用户怕误传照片，就让他看见分享副本里到底有哪些文件。只说少点了几次鼠标，无法打消这个顾虑。能证明同一结果时选更简单的例子，细节留给想复现的人。用虚构资料，避开私人经历和内部业务。发布前[逐个语言核对](skills/github-publish/references/showcase.md#读者检查)结果、条件和实际版本。
-
-**发布前自动复查首页。** 删了配图却留着引用，[本地检查](skills/github-publish/references/local.md#首页自动回归检查)会拦住这次发布。译文换了说法，智能体会核对读者能否看懂并完成操作。必要条件和风险放在操作前，预期结果和核对方法紧跟命令。结果已经写清楚，就可以[折叠可选的长日志](skills/github-publish/references/showcase.md#哪些内容可以折叠)，无需为通过检查改成固定句式。
-
-首次发布项目或整理首页时，助手会沿用已有的[项目图标](skills/github-publish/references/showcase.md#项目图标)。缺图或你要求重绘时，按项目核心功能设计并在后台定稿。没有合适的图标技能时，当前智能体会直接编写 SVG 矢量代码。各语言共用一枚，无需逐稿确认。只检查时仅报告缺项，只预览时保留在本地。
-
-首次公开发布或整理首页时，适合在浏览器中试用的项目默认在各语言首页提供[在线体验入口](skills/github-publish/references/showcase.md#在线体验)。先以访客身份试用，再放链接。新建或部署体验站需要相应授权。
-
-整理首页时，可以按需加入[同类工具对比](skills/github-publish/references/showcase.md#同类工具对比)，说明各自适合什么场景。日常同步不会自动添加。
-
-### 首页需要什么演示
-
-技能会按项目[选择展示方式](skills/github-publish/references/showcase.md#选择展示方式)。**拿掉这项素材，访客会更难理解或验证产品最有用的地方吗？** 只多了版本编号的报告截图可以省去。要看手机和电脑的布局差异，用一张对照图。要看拖动时两屏如何联动，用短动图。需要暂停核对多步操作时，再选视频。已有内容也会复查，保留必要的替代文字、命令和风险提示。
-
-可以只要建议，也可以让技能选好后[在本地制作](skills/github-publish/references/demo.md)。制作和上传分别授权，更新仓库、整理首页或发版都不会自动附带演示素材。
-
-**没有视频编码器也能做什么？** 网页截图和 WebP 动图由浏览器直接生成。制作 MP4 视频才需要 FFmpeg 和 FFprobe。脚本找不到这两个工具时会提示缺少的依赖，可以先用静态图或动图。
+建议从 [Gitleaks 官方发行页](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1) 获取敏感信息扫描工具，并确保能从 PATH 找到它。仓库不含扫描工具或 GitHub 登录凭据。
 
 ## 常用请求
 
-> 用 $github-publish 为 README 比较本项目和常用替代工具。用同一个任务说明各自适合谁，附上依据，只给我看草稿。
+**检查已有仓库**
 
-> 用 $github-publish 把这次修改同步到已有仓库，按实际用途分组提交，不发新版。
+> 用 $github-publish 只读检查这个仓库的安装说明、最新版本和下载链接，告诉我哪些地方和公开源码不一致。
 
-> 用 $github-publish 整理各语言的项目介绍。用一个短例子回答用户最担心的问题，写清怎么验证，先在本地给我看。
+**整理项目说明**
 
-首次发布或整理介绍时，默认准备简体中文和英文，保留已有语言及入口。新配置可重复使用 `--language` 指定其他语言。翻译按目标语言分别处理。脚本记录语言选择并检查现有说明，不自动增删译文。仅同步指定文件时保留其他文档。
+> 用 $github-publish 更新中英文项目介绍，沿用现有图标，给新用户一个能直接试的例子。先给我看本地草稿。
+
+**同步一次更新**
+
+> 用 $github-publish 把这次改动同步到现有仓库。按用途分组提交，不发新版。
+
+## 选择操作范围
+
+预览和扫描在本机完成。创建仓库、推送改动和发布版本需要相应授权及可用的 GitHub 连接或 Git。仅要求检查时，仓库内容保持不变。
+
+[首次公开](skills/github-publish/references/local.md) · [同步仓库](skills/github-publish/references/github.md) · [发行版与附件](skills/github-publish/references/release.md)
+
+### 和 Git 一起使用
+
+提交已经审核完毕时，可以直接用 Git [查看差异](https://git-scm.com/docs/git-diff/zh_HANS-CN)、[推送](https://git-scm.com/docs/git-push/zh_HANS-CN)和[核对远端](https://git-scm.com/docs/git-ls-remote/zh_HANS-CN)。需要挑选公开文件、整理文档或准备下载包时，可以交给 Codex 处理。已有的 [Git 钩子](https://git-scm.com/book/zh/v2/自定义-Git-Git-钩子)或自动化流程可以继续使用。
+
+## 项目说明与演示
+
+新项目默认提供简体中文和英文说明。初始化时可多次传入 `--language` 添加其他语言。已有项目保留原有语种和链接。脚本记录选择，智能体负责翻译。只同步指定文件时，其他文档保持原样。
+
+- [项目介绍](skills/github-publish/references/showcase.md#仓库首页)可包含快速开始、使用示例和已验证的[在线体验](skills/github-publish/references/showcase.md#在线体验)。新建或部署体验站需要授权。
+- [本地检查](skills/github-publish/references/local.md#首页自动回归检查)会拦截空白说明。核对完整提交时，如果说明里引用的本地图片或文档明确缺失，发布也会暂停。智能体会另行核对安装命令、译文和实际效果。
+
+### 首页需要什么演示
+
+截图可以展示界面，动图可以演示短操作。需要逐步讲解时可以制作视频。你可以只要建议，或要求[制作本地预览](skills/github-publish/references/demo.md)。制作和上传分别授权。同步仓库或发版不会自动上传演示素材。
+
+网页截图和 WebP 动图可由浏览器生成。制作 MP4 视频还需要 FFmpeg 和 FFprobe。
+
+已有图标会保留。缺少图标或需要重绘时，智能体可以调用合适的设计技能，也可以直接绘制。查阅公开资料、制作素材和上传文件分别遵守你的授权范围。
+
+[参考项目](skills/github-publish/references/benchmarks.md) · [专业技能分工](skills/github-publish/references/showcase.md#选择专业技能) · [图标](skills/github-publish/references/showcase.md#项目图标) · [展示方式](skills/github-publish/references/showcase.md#选择展示方式) · [同类工具对比](skills/github-publish/references/showcase.md#同类工具对比)
 
 ## 验证脚本
 
 可用[技能选择用例](skills/github-publish/tests/skill-selection.md)检查当前智能体怎样分工。以下脚本测试单独验证本地工具。
 
-在仓库根目录运行。完整的提交历史测试需要在 PATH 中找到上面的 Gitleaks。系统将 Python 3 命名为 `python3` 时，替换命令中的 `python`。
+设置 `DEMO_WEB_TEST=1` 并准备 Node.js、Playwright 与 Chromium 可单独测试截图和动图。视频用例还需 Pillow、字幕字体、FFmpeg 和 FFprobe，将 `DEMO_FFMPEG` 设为可信 FFmpeg 绝对路径。缺少相应环境时检查跳过项。
+
+在仓库根目录运行以下命令。提交历史测试需要在 PATH 中找到 Gitleaks。系统将 Python 3 命名为 `python3` 时，替换命令中的 `python`。
 
 ```sh
 python -B skills/github-publish/scripts/publish.py --help
 python -B -m unittest discover -s skills/github-publish/tests -v
 ```
 
-设置 `DEMO_WEB_TEST=1` 并准备 Node.js、Playwright 与 Chromium 可单独测试截图和动图。视频用例还需 Pillow、字幕字体、FFmpeg 和 FFprobe，将 `DEMO_FFMPEG` 设为可信 FFmpeg 绝对路径。缺少相应环境时检查跳过项。
-
 发布脚本帮助页列出 `init`、`export`、`check`、`record` 四个命令。测试使用虚构内容、临时目录和本地 Git 仓库，不向 GitHub 推送。运行环境需要允许创建硬链接和本地 Git 传输。
 
 | 检查结果 | 下一步 |
 | --- | --- |
+| `local-copy-only` | 只在本机生成了选中的文件副本，尚未上传 |
 | `preview-only` | 仅预览。逐项检查文件、敏感内容和授权范围 |
 | `review-needed` | 退出码 3。核对提交、变更、提示和指纹，不能自动放行 |
 | `matched` | 当前内容与已复核指纹匹配。写入远端前仍需核实权限和目标分支 |
 | `blocked` | 停止发布，在本地处理问题后重新检查 |
 
-## 安全边界
+## 安全说明
 
 - 自动扫描不会替你删除敏感信息。任何独立副本在人工核对前都可能仍含私人内容。配置文件、禁发词、草稿和报告要放在项目及发布目录之外。
 - 首次公开敏感项目时，使用 `--require-scanner` 强制执行目录扫描，另查 Git 历史、二进制、截图和元数据。合并历史、子模块和 Git LFS 需要专项核验。

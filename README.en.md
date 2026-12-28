@@ -2,7 +2,7 @@
 
 <h1 align="center">GitHub Publish</h1>
 
-<p align="center">Want to share a tool on GitHub without sharing your private files?</p>
+<p align="center">Publish and update GitHub projects from Codex. Share selected files while keeping the rest of your project and its original commit history on your computer.</p>
 
 <p align="center">
   <a href="#install-in-codex"><img alt="Codex Skill" src="https://img.shields.io/badge/Codex-Skill-156f68"></a>
@@ -15,107 +15,77 @@
 
 <p align="center"><strong><a href="#install-in-codex">Install</a></strong> · <a href="#local-preview">Preview</a> · <a href="#does-the-readme-need-a-demo">Demo options</a> · <a href="skills/github-publish/SKILL.md">Workflow</a> · <a href="https://github.com/iamh90/github-publish-skill/issues">Issues</a></p>
 
-Choose the files in Codex. The skill copies them into a separate folder so you can review the file list and scan results before anything goes online.
+## What you can do
+
+- **Review files before sharing.** Check the file list in a separate copy. The scan flags possible secrets and personal information.
+- **Prepare the project page.** Write setup instructions and a working example in each language. Check links to images and documentation.
+- **Update a repository.** Review added, changed and deleted files against the current branch. Conflicts and possible accidental deletions pause the update for review.
+- **Publish a release.** Prepare release notes and check the tag and assets. After publication, verify the files on GitHub and the downloads.
 
 ## Local preview
 
-Say you want to share a batch photo renamer. **The copy contains just the guide and the script. Your photos and local settings stay on your computer.**
+You wrote a script to rename photos in bulk. Your test photos live in the same folder. To share only the script and its guide, [install the skill](#install-in-codex) and try this in Codex.
 
-After [installing the skill](#install-in-codex), try this in a sample project with those files.
+> Use $github-publish to preview only README.md and rename.py. Show the file list and scan results. Do not create a repository or upload anything.
 
-> Use $github-publish to preview only README.md and rename.py locally. List the files and risks. Do not create a repository or upload anything.
+**Expected result** The copy contains just `README.md` and `rename.py`. The `photos/` folder and `.env` file stay in the original project.
 
-Check that the copy contains only `README.md` and `rename.py`. The `photos/` folder and `.env` file should be absent. The export reports `local-copy-only`. Checking without a baseline commit returns `preview-only`.
+The scan flags potential problems. It leaves the files unchanged. Read both files for private information before publishing.
 
-**Read both files before publishing.** Scanning leaves any private information or keys in the files untouched. Decide whether to publish after you review the contents.
-
-Only have the guide handy? [Preview README.md on its own](docs/preview.svg).
-
-## What the skill helps you publish
-
-- **Choose what goes public.** Export a separate copy of the selected files. Your original project and private commit history stay local.
-- **Help visitors decide.** Address their main concern with one short example. Keep the requirements clear in every language.
-- **Check what went live.** After an authorized push, verify the commit and files on GitHub. Check downloads separately for releases.
-
-**Existing repository.** Check what visitors can see without making changes.
-
-> Use $github-publish to review this project’s public GitHub page in read-only mode. Compare setup instructions, the latest release and download links with the public source. Report any discrepancies.
-
-## When to use the skill
-
-**For a reviewed commit, pushing directly with Git is simpler.** If you want to publish part of a private project for the first time, here’s how Codex can help.
-
-| Git alone | Git + [skill](skills/github-publish/SKILL.md) |
-| --- | --- |
-| Start a clean repo and stage each file | Export selected files without private history |
-| Review the [staged diff](https://git-scm.com/docs/git-diff) and add a scanner if needed | Run built-in checks and use Gitleaks when available |
-| Write and translate the README | Draft Chinese and English READMEs and check examples and links |
-| [Push](https://git-scm.com/docs/git-push) a chosen commit to a branch | Verify the reviewed content is unchanged and push with approval |
-| Compare [remote commit IDs](https://git-scm.com/docs/git-ls-remote) and open the README | Check the commit, files and README before recording the result |
-
-Existing [Git hooks](https://git-scm.com/docs/githooks) or automation may already cover some checks. In both workflows, you decide what is safe to share.
+[Preview just the README](docs/preview.svg) · [Local checks](skills/github-publish/references/local.md)
 
 ## Install in Codex
 
-Review the [skill instructions](skills/github-publish/SKILL.md) and [local checks](skills/github-publish/references/local.md) first. These internal instructions are in Chinese. In Codex with the [skill installer](https://developers.openai.com/codex/skills/), ask
+You need Python 3.10 or later and Git. Review the [skill instructions](skills/github-publish/SKILL.md) in Chinese first. If your version of Codex includes the [skill installer](https://developers.openai.com/codex/skills/), enter this request.
 
 ```text
 $skill-installer Install https://github.com/iamh90/github-publish-skill/tree/main/skills/github-publish
 ```
 
-Alternatively, copy the entire [github-publish directory](skills/github-publish) into your skills directory, including its license. Compare any existing installation before updating it. Restart Codex and invoke `$github-publish`.
+You can also copy the entire [github-publish folder](skills/github-publish) into your skills directory, including the license. Compare any existing installation before replacing it. Restart Codex and type `$github-publish` to select the skill.
 
-The scripts use Python 3.10+ and Git. Install [Gitleaks from a trusted release](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1) on PATH. Neither the scanner nor GitHub credentials are bundled.
-
-## Choose a task
-
-| Request | Scope |
-| --- | --- |
-| [Inspect a repository](skills/github-publish/references/github.md) | Check ownership, visibility, branch, commits, releases, attachments and automation. |
-| [Prepare a first publication](skills/github-publish/references/local.md) | Export an explicit allowlist to a separate local directory without importing private Git history. |
-| [Sync changes](skills/github-publish/references/github.md) | Compare with the actual branch, reuse verified checks, flag deletions and conflicting changes. |
-| [Prepare documentation](skills/github-publish/references/showcase.md) | Provide Chinese and English by default. Verify setup instructions, media and links. |
-| [Publish a release](skills/github-publish/references/release.md) | Review versions, notes, tag targets and attachments, then verify downloads. |
-
-Publication checks and demo creation run locally. Optional research reads public information only when permitted. Creating repositories, pushing changes or publishing releases requires authorization and a suitable GitHub connection or Git.
-
-### Who creates the content?
-
-For icons, videos, screenshots, copy editing and translation, your agent selects [specialist skills](skills/github-publish/references/showcase.md#选择专业技能) available in the current session. When none fits, the agent handles that step itself. You can also ask it to handle a specific step directly. No extra skills are required.
-
-For example, a translation skill can draft the English guide while the agent checks filenames, links and the instruction to keep the preview local. A review alone creates no assets. Finding a skill grants no permission to spend money, send files to a service or publish results.
-
-### How the README is organized
-
-For first public releases and README reviews, compare [official and highly starred community projects](skills/github-publish/references/benchmarks.md) in the same category. Check setup, first-run examples and limitations. Explain the choices that fit this project. Routine file syncs skip research.
-
-The [README guide](skills/github-publish/references/showcase.md#仓库首页) starts with the reader’s biggest concern. Choose [one short example](skills/github-publish/references/showcase.md#选择案例) that directly addresses it. If the reader worries about sharing private photos, show exactly which files made it into the copy. Saving a few clicks won’t answer that question. Prefer the simplest example that proves the point. Put the steps after the result. Use fictional data and leave out private routines and internal work. [Review each language](skills/github-publish/references/showcase.md#读者检查) against the actual version, including requirements and results.
-
-**Catch README regressions before publishing.** If you delete a local image but leave its link in the README, the [local check](skills/github-publish/references/local.md#首页自动回归检查) stops the release. When a translation uses different wording, the agent checks whether readers can still follow the instructions. Show requirements and warnings before the action. Put the expected result and how to verify it right after the command. Once the result is clear, you can [collapse optional logs](skills/github-publish/references/showcase.md#哪些内容可以折叠) and keep your own wording.
-
-For a first publication or an authorized README update, the assistant reuses the [project icon](skills/github-publish/references/showcase.md#项目图标). For a missing icon or a requested redesign, the design reflects the project’s core function. If no suitable icon skill is available, the agent draws it directly in SVG code. All languages use the same icon. You can ask to review the design first. A read-only check only flags a missing icon. Previews stay local.
-
-When publishing a public project for the first time or updating its overview, the skill adds a [live demo link](skills/github-publish/references/showcase.md#在线体验) to each README by default if visitors can try a core feature in a browser. It verifies the demo as a visitor before linking. Building or deploying a demo requires authorization.
-
-Add a [tool comparison](skills/github-publish/references/showcase.md#同类工具对比) when it helps readers choose. A routine file sync leaves it alone.
-
-### Does the README need a demo?
-
-The skill [chooses a format](skills/github-publish/references/showcase.md#选择展示方式) by asking **what would be harder to understand or verify without this visual?** Skip a report screenshot if all it adds is a version number. A side-by-side image can show layout differences across devices. A short animation can show two screens responding to one drag. Use video when viewers need to pause and check a sequence of actions. Review existing visuals too, keeping useful alt text, copyable commands and warnings.
-
-Ask for a recommendation alone or let the skill choose and [make a local preview](skills/github-publish/references/demo.md). Creation and publication require separate authorization. Syncing a repository, editing the README or cutting a release never automatically includes demo assets.
-
-**No video encoder?** The browser can capture screenshots and animated WebP directly. MP4 requires FFmpeg and FFprobe. If the script cannot find them, it reports the missing tools. You can still choose a screenshot or an animation.
+For secret scanning, we recommend installing [Gitleaks from its official release](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1) and making it available on PATH. The repository includes neither the scanner nor GitHub credentials.
 
 ## Example requests
 
-> Use $github-publish to draft a README comparison with a common alternative. Compare the same task, cite sources and explain when to use each tool. Show me the draft only.
+**Review a public repository**
 
-> Use $github-publish to sync this change to the existing repository. Group related changes into commits. Do not publish a release.
+> Use $github-publish to check the installation instructions, latest release and download links against the public source. Report any differences without changing anything.
 
-> Use $github-publish to revise the overview in each language. Use one short example to address the reader’s main concern, show how to verify it, and show me the draft locally first.
+**Update the documentation**
 
-New project overviews default to Simplified Chinese and English. Preserve existing languages and links. Repeat `--language` during profile initialization to add more languages. The agent handles each target language separately. The script records language choices and checks existing guides without adding or deleting translations. A scoped file sync leaves unrelated documentation alone.
+> Use $github-publish to update the Chinese and English project descriptions. Keep the current icon, include an example a new user can try and show me a local draft first.
+
+**Sync changes**
+
+> Use $github-publish to sync these changes to the existing repository. Group related changes into commits. Do not publish a release.
+
+## Choose a task
+
+Previews and scans run locally. Creating a repository, pushing commits and publishing a release require authorization and access through GitHub or Git. A read-only review leaves the repository untouched.
+
+[First publication](skills/github-publish/references/local.md) · [Repository updates](skills/github-publish/references/github.md) · [Releases and assets](skills/github-publish/references/release.md)
+
+### Working with Git
+
+For an approved commit, [reviewing the diff](https://git-scm.com/docs/git-diff), [pushing](https://git-scm.com/docs/git-push) and [checking the remote](https://git-scm.com/docs/git-ls-remote) with Git may be enough. Use the skill when you need to share part of a private project or prepare documentation and downloads together. You can keep your existing [Git hooks](https://git-scm.com/docs/githooks) and automation.
+
+## Documentation and demos
+
+New project guides default to Simplified Chinese and English. Repeat `--language` during setup to add more languages. Existing languages and links stay in place. The agent translates the text and the script records the language choices. Syncing specific files leaves other documents unchanged.
+
+- The [project overview](skills/github-publish/references/showcase.md#仓库首页) can include a quick start, an example and a verified [live demo](skills/github-publish/references/showcase.md#在线体验). Building or deploying a demo site requires permission.
+- [Local checks](skills/github-publish/references/local.md#首页自动回归检查) block empty READMEs and links that clearly point to missing local guides or images in a complete commit. The agent also checks commands, translations and results.
+
+### Does the README need a demo?
+
+Screenshots show the interface. A short animation can show an interaction. Video works well for a sequence of steps. Ask for a recommendation or a [local preview](skills/github-publish/references/demo.md). Creating and uploading media require separate authorization. A push or release never includes new demo assets automatically.
+
+The browser can capture screenshots and animated WebP. MP4 also requires FFmpeg and FFprobe.
+
+The skill reuses your project icon unless you need a new design. The agent can use available specialist skills or handle the work directly. Research, media creation and uploads each stay within the permissions you grant.
+
+[Reference projects](skills/github-publish/references/benchmarks.md) · [Specialist skills](skills/github-publish/references/showcase.md#选择专业技能) · [Icons](skills/github-publish/references/showcase.md#项目图标) · [Demo formats](skills/github-publish/references/showcase.md#选择展示方式) · [Tool comparisons](skills/github-publish/references/showcase.md#同类工具对比)
 
 ## Verify the scripts
 
@@ -134,6 +104,7 @@ The commands are `init`, `export`, `check` and `record`. Tests use synthetic dat
 
 | Result | Meaning |
 | --- | --- |
+| `local-copy-only` | The selected files were copied locally. Nothing was uploaded. |
 | `preview-only` | Review the selected files, sensitive content and scope locally. |
 | `review-needed` | Exit code 3. Inspect commits, changes, warnings and fingerprint before proceeding. |
 | `matched` | The candidate matches the reviewed fingerprint. Check authorization and the current branch before writing. |
