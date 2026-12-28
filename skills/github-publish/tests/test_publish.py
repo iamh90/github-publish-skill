@@ -67,7 +67,59 @@ class Publish(unittest.TestCase):
     def check(self, *args, rc=0):
         return self.call('check', '--tree', self.tree, *args, rc=rc)
 
-    def test_reader_blocks_only_hidden_essentials(self):
+    def test_reader_natural_phrasing_does_not_block(self):
+        path = self.tree / 'README.md'
+        for text, title, body in [
+            ('运行后显示“已保存”。', '完整日志', '预期输出：已保存。'),
+            ('When it finishes, the page shows “Saved”.', 'Full logs', 'Expected output: Saved'),
+            ('저장하면 완료 문구가 표시됩니다.', '로그', '예상 출력: 완료'),
+            ('已提醒读者先备份。', '故障排查', '警告：这会覆盖本地数据。'),
+        ]:
+            with self.subTest(text=text):
+                path.write_text(text + '\n<details><summary>' + title + '</summary>' +
+                                body + '</details>', encoding='utf8')
+                report = self.check()
+                self.assertEqual(report['result'], 'preview-only')
+                self.assertEqual(sum('折叠' in note for note in report['review']), 1)
+                self.assertNotIn(body, str(report['review']))
+
+    def test_reader_combines_hints_without_grading_the_text(self):
+        page = self.tree / 'README.md'
+        page.write_text('Expected output: Saved')
+        (self.tree / 'README.en.md').write_text('Expected output: Saved')
+        base = self.commit()
+        page.write_text('保存完成时屏幕显示“已保存”。\n<details><summary>日志</summary>预期输出：已保存。</details>\n'
+                        '<details><summary>排错</summary>出错时请重试。</details>', encoding='utf8')
+        self.commit()
+        report = self.check('--base', base, rc=3)
+        notes = [s for s in report['review'] if s.startswith('README.md ')]
+        self.assertEqual(len(notes), 1)
+        for clue in ('折叠', '旧版', '译文', '结果', '2', '3'):
+            self.assertIn(clue, notes[0])
+        self.assertNotIn('已保存', str(notes))
+        self.assertEqual(self.check('--base', base, '--reviewed', report['fingerprint'])['result'], 'matched')
+
+    def test_reader_only_reuses_confirmed_unchanged_evidence(self):
+        page = self.tree / 'README.md'
+        page.write_text('Ready.\n<details><summary>Details</summary>More info</details>')
+        first = self.commit()
+        report = self.check('--base', 'new', rc=3)
+        self.assertIn('折叠', ' '.join(report['review']))
+        self.call('record', '--tree', self.tree, '--base', 'new', '--reviewed', report['fingerprint'],
+                  '--observed-repo', REPO, '--observed-visibility', 'public', '--observed', first)
+        cached = self.check('--base', first, rc=3)
+        self.assertTrue(cached['readme_review_reused'])
+        self.assertNotIn('折叠', ' '.join(cached['review']))
+        self.assertEqual(cached['readmes'], report['readmes'])
+        for opts in [('--full',), ('--tag', 'v1.0.0')]:
+            self.assertIn('折叠', ' '.join(self.check('--base', first, *opts, rc=3)['review']))
+        self.config(languages=['fr'])
+        self.assertIn('折叠', ' '.join(self.check('--base', first, rc=3)['review']))
+        page.write_text('Different.\n<details><summary>Details</summary>More info</details>')
+        self.commit()
+        self.assertIn('折叠', ' '.join(self.check('--base', first, rc=3)['review']))
+
+    def test_reader_routes_hidden_essentials_for_review(self):
         path = self.tree / 'README.md'
         for label, content in [
             ('如何核对这次运行', '对照两次校验值，两者应当相同。'),
@@ -81,10 +133,10 @@ class Publish(unittest.TestCase):
             with self.subTest(label=label):
                 path.write_text('# Demo\n~~~sh\nrun\n~~~\n<DETAILS\n class="a"><summary>'
                                 + label + '</summary>\n' + content + '\n</details>', encoding='utf8')
-                report = self.check(rc=2)
-                self.assertIn('README.md', report['reason'])
-                self.assertIn('折叠', report['reason'])
-                self.assertNotIn(content, report['reason'])
+                notes = ' '.join(self.check()['review'])
+                self.assertIn('README.md', notes)
+                self.assertIn('折叠', notes)
+                self.assertNotIn(content, notes)
 
     def test_reader_preserves_legitimate_alternatives(self):
         path = self.tree / 'README.md'
@@ -116,11 +168,13 @@ class Publish(unittest.TestCase):
         page.write_text('<details open><summary>Info</summary><details>'
                         '<summary>실행 결과 확인하기</summary>두 값을 비교하세요.</details></details>', encoding='utf8')
         head = self.commit()
-        for flags in [[], ['--full'], ['--reviewed', token]]:
-            self.assertIn('README.ko.md', self.check('--base', base, *flags, rc=2)['reason'])
+        for flags in [[], ['--full']]:
+            notes = self.check('--base', base, *flags, rc=3)['review']
+            self.assertTrue(any('README.ko.md' in n and '折叠' in n for n in notes))
+        self.assertIn('重新检查', self.check('--base', base, '--reviewed', token, rc=2)['reason'])
         report = self.call('record', '--tree', self.tree, '--base', base, '--reviewed', token,
                            '--observed-repo', REPO, '--observed-visibility', 'public', '--observed', head, rc=2)
-        self.assertIn('折叠', report['reason'])
+        self.assertIn('重新检查', report['reason'])
         self.assertIsNone(self.config()['last'])
 
     def test_reader_local_links_and_missing_content(self):
@@ -160,7 +214,7 @@ class Publish(unittest.TestCase):
         detail = '<details><summary>Expected output</summary><pre>OK</pre></details>'
         for prefix in ['# Demo\n', 'Expected output: One\n~~~sh\nrun second\n~~~\n']:
             path.write_text(prefix + detail, encoding='utf8')
-            self.assertIn('折叠', self.check(rc=2)['reason'])
+            self.assertIn('折叠', ' '.join(self.check()['review']))
         for text in [detail + '\nExpected output: OK',
                      '<details><summary>Optional troubleshooting</summary>Warning: demo log</details>',
                      '预期输出为 OK。\n<details><summary>预期输出</summary>OK</details>']:

@@ -48,9 +48,7 @@ def markdown(text):
             yield ''
         elif match:
             fence = match[1]
-            command = re.match(r'(?i)(?:bash|sh|zsh|shell|console|cmd|ps1|powershell|pwsh|fish)\b',
-                               match[2].strip())
-            yield ' [command] ' if command else ' [code] '
+            yield ' [code] '
         elif line.startswith(('    ', '\t')):
             yield ' [code] '
         else:
@@ -81,7 +79,7 @@ class Reader(HTMLParser):
             if len(self.stack) >= 64:
                 raise ValueError('nested markup')
             item = {'line': self.getpos()[0], 'title': [], 'body': [], 'summary': False,
-                    'open': 'open' in attrs, 'start': len(self.visible)}
+                    'open': 'open' in attrs}
             self.stack.append(item)
             if not item['open']:
                 self.sections.append(item)
@@ -99,7 +97,7 @@ class Reader(HTMLParser):
             if not self.stack:
                 self.uncertain = True
             elif tag == 'details':
-                self.stack.pop()['end'] = len(self.visible)
+                self.stack.pop()
             else:
                 self.stack[-1]['summary'] = False
 
@@ -154,40 +152,20 @@ def check_links(key, links, files, committed, review):
 
 
 def check_page(key, page, review):
+    """Give the agent locations and topics, never grade meaning by keyword."""
     visible = ''.join(page.visible)
-    if page.uncertain or page.stack or page.literal:
-        review.add(key + ' · 标记不完整，核对实际显示与折叠范围')
-    for section in page.sections:
-        label = key + ' 第 ' + str(section['line']) + ' 行'
-        title = ''.join(section['title']).strip()
-        body = ''.join(section['body']).strip()
-        if not body:
-            review.add(label + ' · 核对空折叠或未解析的内容')
-            continue
-        # Never let a different section's result stand in for this step's result.
-        before = ''.join(page.visible[max(0, section['start'] - 24):section['start']])[-1500:]
-        end = section.get('end', len(page.visible))
-        after = ''.join(page.visible[end:end + 24])[:1500]
-        boundary = r'(?m)^#{1,6}\s+|\[command\]'
-        before = re.split(boundary, before)[-1]
-        after = re.split(boundary, after)[0]
-        missing = signals(body) | signals(title)
-        # A label containing a complete result can be read without opening the panel.
-        inline = re.search(r'[:：]\s*\S', title)
-        if inline:
-            missing -= signals(title) - signals(body)
-        missing -= signals(before) | signals(after)
-        optional = re.search(r'可选|故障排查|optional|troubleshoot|선택 사항|문제 해결', title, re.I)
-        danger = re.search(r'覆盖|清空|删除|无法恢复|overwrite|erase|delete|cannot be undone|덮어|삭제', body, re.I)
-        ambiguous = page.stack or page.uncertain or page.literal or (optional and not danger)
-        if missing and not ambiguous:
-            raise ValueError(label + ' · ' + '、'.join(sorted(missing)) + '仅在折叠中，请在对应步骤直接说明')
-        if missing or not title or not re.search(r'日志|调试|排错|logs?\b|diagnostic|로그', title, re.I):
-            review.add(label + ' · 核对折叠是否只含可选细节，确保正文能独立使用')
     if not visible.strip() and not page.links and not page.sections and not page.literal:
         raise ValueError(key + ' · 没有可读的说明内容')
-    if not re.search(r'\w', LINK.sub('', visible).replace('[code]', '').replace('[command]', '')):
-        review.add(key + ' · 核实不加载图片和代码时能否理解项目用途')
+    if page.uncertain or page.stack or page.literal:
+        review.add('标记不完整，核对实际显示')
+    if page.sections:
+        lines = sorted({s['line'] for s in page.sections})
+        where = '、'.join(map(str, lines[:8])) + (' 等' if len(lines) > 8 else '')
+        topics = signals('\n'.join(''.join(s['title'] + s['body']) for s in page.sections))
+        clue = '（可能涉及' + '、'.join(sorted(topics)) + '）' if topics else ''
+        review.add('第 ' + where + ' 行有折叠内容' + clue + '，核对正文能否独立使用')
+    if not re.search(r'\w', LINK.sub('', visible).replace('[code]', '')):
+        review.add('核实不加载图片和代码时能否理解项目用途')
     return signals(visible)
 
 
@@ -196,10 +174,11 @@ def baseline_signals(data):
     return signals(''.join(old.visible)) if old is not None else None
 
 
-def check_readmes(tree, hashes, previous, committed, review):
-    """Run even for cached files, since a translation or a referenced image may disappear."""
+def check_readmes(tree, hashes, previous, committed, review, *, reuse_review=False):
+    """Check files and links even when a recorded review still applies."""
     results = {}
     groups = {}
+    notes = {}
     for key in sorted(hashes):
         if not is_readme(key):
             continue
@@ -213,27 +192,33 @@ def check_readmes(tree, hashes, previous, committed, review):
             review.add(key + ' · 超出说明解析范围，需核对实际页面')
             results[key] = None
             continue
-        current = check_page(key, page, review)
+        notes[key] = set()
+        results[key] = sorted(check_page(key, page, notes[key]))
         check_links(key, page.links, hashes, committed, review)
-        results[key] = sorted(current)
-        groups.setdefault(posixpath.dirname(key), []).append(key)
-        locale = re.match(r'(?i)readme[._-]([a-z]{2,3})[._-]', posixpath.basename(key))
-        if locale and locale[1].lower() not in {'zh', 'en', 'ko'}:
-            review.add(key + ' · 此语言需单独核对步骤、结果与风险')
-        if key in previous:
-            old = previous[key]
-            if old is None:
-                review.add(key + ' · 旧版说明无法比较，请复核变更')
-            else:
-                lost = old - current
-                if lost:
-                    review.add(key + ' · 复核改写后是否保留原先的' + '、'.join(sorted(lost)))
+        if not reuse_review:
+            groups.setdefault(posixpath.dirname(key), []).append(key)
+
     for peers in groups.values():
         shared = {item for key in peers for item in results[key]}
         for key in peers:
-            missing = shared.difference(results[key])
-            if missing:
-                review.add(key + ' · 对照同目录其他语言，复核原文与译文的' + '、'.join(sorted(missing)))
+            hints = notes[key]
+            locale = re.match(r'(?i)readme[._-]([a-z]{2,3})[._-]', posixpath.basename(key))
+            if locale and locale[1].lower() not in {'zh', 'en', 'ko'}:
+                hints.add('此语言需按原意核对步骤、结果与风险')
+            if key in previous and previous[key] is None:
+                hints.add('旧版说明无法比较，请复核变更')
+            # One review per page, including both baseline and sibling differences.
+            sources = []
+            topics = set()
+            for source, seen in [('旧版', previous.get(key)), ('译文', shared)]:
+                difference = (seen or set()).difference(results[key])
+                if difference:
+                    sources.append(source)
+                    topics.update(difference)
+            if topics:
+                hints.add('对照' + '、'.join(sources) + '核对' + '、'.join(sorted(topics)) + '的实际含义')
+            if hints:
+                review.add(key + ' · ' + '。'.join(sorted(hints)))
     for key in sorted(previous.keys() - hashes.keys()):
         review.add(key + ' · 原说明已移除，请核对语言入口和替代内容')
     return results

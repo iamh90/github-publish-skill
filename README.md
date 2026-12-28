@@ -87,7 +87,7 @@ $skill-installer 请从 https://github.com/iamh90/github-publish-skill/tree/main
 
 按[首页写作指引](skills/github-publish/references/showcase.md#仓库首页)，**先讲清核心卖点，再降低阅读成本。** 读者在看案例前就能知道项目解决谁的难题、有什么好处、为什么可信。用[常见任务](skills/github-publish/references/showcase.md#选择案例)证明效果，比如只分享说明文件，原图留在本机。先给结果，再给复现步骤。能同样证明效果时，选更短的例子。演示用虚构数据，避开私人经历和内部业务。发布前[逐个语言核对](skills/github-publish/references/showcase.md#读者检查)卖点、条件和演示是否符合实际版本。
 
-**发布前自动复查首页。** 比如一份译文把预期输出藏在折叠区里，或删掉配图却忘了改引用，[本地检查](skills/github-publish/references/local.md#首页自动回归检查)发现后会拦住有问题的提交。换了说法、拿不准是否漏译时，由智能体对照原文和实际页面复核。必要条件和风险放在操作前，预期结果和核对方法紧跟命令。可以[折叠可选的长日志](skills/github-publish/references/showcase.md#哪些内容可以折叠)。
+**发布前自动复查首页。** 删了配图却留着引用，[本地检查](skills/github-publish/references/local.md#首页自动回归检查)会拦住这次发布。译文换了说法，智能体会核对读者能否看懂并完成操作。必要条件和风险放在操作前，预期结果和核对方法紧跟命令。结果已经写清楚，就可以[折叠可选的长日志](skills/github-publish/references/showcase.md#哪些内容可以折叠)，无需为通过检查改成固定句式。
 
 首次发布项目或整理首页时，助手会沿用已有的[项目图标](skills/github-publish/references/showcase.md#项目图标)。缺图或你要求重绘时，按项目核心功能设计并在后台定稿。没有合适的图标技能时，当前智能体会直接编写 SVG 矢量代码。各语言共用一枚，无需逐稿确认。只检查时仅报告缺项，只预览时保留在本地。
 

@@ -272,7 +272,8 @@ def run(a):
     # Only trust an already recorded baseline in the private profile. Rehash every file.
     policy = sha(encode([sha(Path(__file__).read_bytes()),
                          sha(Path(__file__).with_name('guard.py').read_bytes()),
-                         sha(Path(__file__).with_name('readme.py').read_bytes()), str(src)]))
+                         sha(Path(__file__).with_name('readme.py').read_bytes()), str(src),
+                         {k: v for k, v in p.items() if k not in ('last', 'last_release')}]))
     reuse = previous if (not a.full and a.base and a.base == last.get('commit') and not terms
                          and last.get('policy') == policy) else {}
     hashes = scan(dst, files, terms, review, previous=reuse, tools=tools)
@@ -287,7 +288,10 @@ def run(a):
                 '基线应为完整提交号或 new')
         require(not (a.base == 'new' and p.get('last')), '已有发布记录，禁止重建根提交')
         head, history, tracked = committed(dst, hashes, a.base, terms, review, a.linear, product, tools)
-    readmes = check_readmes(dst, hashes, prior_readmes(dst, a.base, tracked), bool(head), review)
+    unchanged = bool(head and head == a.base)
+    prior = {} if unchanged else prior_readmes(dst, a.base, tracked)
+    reuse_review = unchanged and reuse == hashes and not (a.assets or a.tag or a.text or a.full)
+    readmes = check_readmes(dst, hashes, prior, bool(head), review, reuse_review=reuse_review)
     scanners = [leaks(root, a.require_scanner) for root in roots]
     if 'unavailable' in scanners:
         review.add('未执行 Gitleaks，请检查风险并使用适用的补充扫描')
@@ -312,7 +316,8 @@ def run(a):
                               sha(encode(terms)), sha(original), policy, readmes]))
     report = dict(repo=p['repo'], visibility=p['visibility'], scope=p['scope'], commit=head,
                   languages=p.get('languages') or ['zh-CN', 'en'], delta=diff, history=history,
-                  readmes=readmes, reused=reused, assets=attachments, review=sorted(review), gitleaks=scanners,
+                  readmes=readmes, readme_review_reused=reuse_review, reused=reused,
+                  assets=attachments, review=sorted(review), gitleaks=scanners,
                   fingerprint=fingerprint, tag=a.tag, text_sha256=text_sha)
     if a.reviewed:
         require(head and a.reviewed == fingerprint, '内容、提交、配置或检查结果已改变，重新检查')
