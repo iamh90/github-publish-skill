@@ -78,6 +78,7 @@ $skill-installer https://github.com/iamh90/github-publish-skill/tree/main/skills
 
 새 프로젝트의 기본 안내문은 영어로 작성하며 언어 링크는 영어, 중국어 간체 순으로 표시합니다. 초기 설정에서 `--language`를 여러 번 지정해 언어를 추가할 수 있습니다. 기존 언어와 링크는 유지합니다. 번역은 에이전트가 맡고 스크립트는 선택한 언어를 기록합니다. 지정한 파일만 동기화할 때는 다른 문서를 그대로 둡니다.
 
+- 프로젝트 이름이 길면 정식 명칭을 유지하면서 약칭을 검토합니다. 이름을 바꾸기 전에 GitHub에서 같은 이름과 영향을 받는 링크를 확인하고, 변경 후에는 기존 링크와 다운로드를 검증합니다.
 - [저장소 소개 검토](skills/github-publish/references/showcase.md#仓库简介检查)에서는 사이드바의 짧은 소개만 읽어도 프로젝트의 용도와 결과를 알 수 있는지 확인합니다. 각 언어의 안내문과 현재 기능을 대조해 오래되거나 과장된 설명을 찾습니다.
 - 프로젝트에 맞게 [소개 항목](skills/github-publish/references/showcase.md#按项目选择首页栏目)을 합치거나 순서를 바꾸거나 생략할 수 있습니다. 작은 도구라면 명령 한 줄과 실행 결과로 빠른 시작과 사용 예시를 함께 보여 줄 수 있습니다. 특정 항목만 검토하거나 다시 써 달라고 요청해도 됩니다.
 - [프로젝트 소개](skills/github-publish/references/showcase.md#仓库首页)에 빠른 시작 안내, 사용 예시, 검증된 [체험 링크](skills/github-publish/references/showcase.md#在线体验)를 넣을 수 있습니다. 체험 사이트 제작이나 배포에는 승인이 필요합니다.

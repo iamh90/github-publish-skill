@@ -78,6 +78,7 @@ $skill-installer 请从 https://github.com/iamh90/github-publish-skill/tree/main
 
 新项目默认以英文为首页，语言入口按英文、简体中文排列。初始化时可多次传入 `--language` 添加其他语言。已有项目保留原有语种和链接。脚本记录选择，智能体负责翻译。只同步指定文件时，其他文档保持原样。
 
+- 项目名称较长时，可评估简称并保留正式全名。改名前核对 GitHub 同名项目和受影响的入口，改后检查旧链接和下载。
 - [仓库简介检查](skills/github-publish/references/showcase.md#仓库简介检查)会先看侧栏短句能否独立说清用途和结果，再对照各语言首页和当前功能，找出过时或夸大的说法。
 - [首页栏目](skills/github-publish/references/showcase.md#按项目选择首页栏目)可以合并、调序或省略。小工具用一条命令和输出就能讲清用法时，示例和快速开始可以合在一起。也可以单独评审或改写指定栏目。
 - [项目介绍](skills/github-publish/references/showcase.md#仓库首页)可包含快速开始、使用示例和已验证的[在线体验](skills/github-publish/references/showcase.md#在线体验)。新建或部署体验站需要授权。
