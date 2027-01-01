@@ -15,6 +15,9 @@ from readme import MAX_PAGE, baseline_signals, check_readmes, is_readme
 from guard import allowed, leaks, look, regular, require, safe_rel, scan, selected
 
 
+DEFAULT_LANGUAGES = ['en', 'zh-CN']
+
+
 def sha(b):
     return hashlib.sha256(b).hexdigest()
 
@@ -196,7 +199,7 @@ def run(a):
     if a.command == 'init':
         p = dict(format=1, repo=a.repo, visibility=a.visibility, scope=a.scope,
                  source=str(a.source.resolve()), include=[], exclude=[],
-                 languages=list(dict.fromkeys(['zh-CN', 'en', *a.language])),
+                 languages=list(dict.fromkeys([*DEFAULT_LANGUAGES, *a.language])),
                  license=None, presentation={}, release={}, last=None)
         require(all(re.fullmatch(r'[A-Za-z]{2,3}(?:-[a-zA-Z0-9]{2,8})*', lang) for lang in a.language),
                 '请使用语言代码，如 ko 或 ja')
@@ -315,7 +318,7 @@ def run(a):
     fingerprint = sha(encode([manifest, history, a.linear, a.full, a.base, a.tag, attachments, text_sha, scanners, sorted(review),
                               sha(encode(terms)), sha(original), policy, readmes]))
     report = dict(repo=p['repo'], visibility=p['visibility'], scope=p['scope'], commit=head,
-                  languages=p.get('languages') or ['zh-CN', 'en'], delta=diff, history=history,
+                  languages=p.get('languages') or DEFAULT_LANGUAGES, delta=diff, history=history,
                   readmes=readmes, readme_review_reused=reuse_review, reused=reused,
                   assets=attachments, review=sorted(review), gitleaks=scanners,
                   fingerprint=fingerprint, tag=a.tag, text_sha256=text_sha)
@@ -347,7 +350,7 @@ def main():
         sub.add_argument('--state', type=Path, required=True)
         if name == 'init':
             sub.add_argument('--source', type=Path, required=True)
-            sub.add_argument('--language', action='append', default=[], help='在简体中文、英文外增加语言，可重复使用')
+            sub.add_argument('--language', action='append', default=[], help='在英文、简体中文外增加语言，可重复使用')
             sub.add_argument('--repo', required=True)
             sub.add_argument('--visibility', choices=['public', 'private'], required=True)
             sub.add_argument('--scope', choices=['source', 'product'], required=True)

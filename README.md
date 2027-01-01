@@ -76,8 +76,9 @@ $skill-installer 请从 https://github.com/iamh90/github-publish-skill/tree/main
 
 ## 项目说明与演示
 
-新项目默认提供简体中文和英文说明。初始化时可多次传入 `--language` 添加其他语言。已有项目保留原有语种和链接。脚本记录选择，智能体负责翻译。只同步指定文件时，其他文档保持原样。
+新项目默认以英文为首页，语言入口按英文、简体中文排列。初始化时可多次传入 `--language` 添加其他语言。已有项目保留原有语种和链接。脚本记录选择，智能体负责翻译。只同步指定文件时，其他文档保持原样。
 
+- [仓库简介检查](skills/github-publish/references/showcase.md#仓库简介检查)会先看侧栏短句能否独立说清用途和结果，再对照各语言首页和当前功能，找出过时或夸大的说法。
 - [首页栏目](skills/github-publish/references/showcase.md#按项目选择首页栏目)可以合并、调序或省略。小工具用一条命令和输出就能讲清用法时，示例和快速开始可以合在一起。也可以单独评审或改写指定栏目。
 - [项目介绍](skills/github-publish/references/showcase.md#仓库首页)可包含快速开始、使用示例和已验证的[在线体验](skills/github-publish/references/showcase.md#在线体验)。新建或部署体验站需要授权。
 - [本地检查](skills/github-publish/references/local.md#首页自动回归检查)会拦截空白说明。核对完整提交时，如果说明里引用的本地图片或文档明确缺失，发布也会暂停。智能体会另行核对安装命令、译文和实际效果。

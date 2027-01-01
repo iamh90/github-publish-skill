@@ -401,12 +401,22 @@ class Publish(unittest.TestCase):
         self.assertFalse((self.src/'.git').exists())
 
     def test_multilingual_profile(self):
-        self.assertEqual(self.config()['languages'], ['zh-CN', 'en'])
+        default = ['en', 'zh-CN']
+        self.assertEqual(self.config()['languages'], default)
+        self.config(languages=[])
+        self.assertEqual(self.check()['languages'], default)
+        original = ['zh-CN', 'en']
+        self.config(languages=original)
+        self.assertEqual(self.check()['languages'], original)
+        self.state = self.home / 'private.json'
+        self.call('init', '--source', self.src, '--scope', 'source', '--repo', REPO,
+                  '--visibility', 'private')
+        self.assertEqual(self.config()['languages'], default)
         self.state = self.home / 'extra.json'
         opts = ('init', '--source', self.src, '--scope', 'source', '--repo', REPO, '--visibility', 'private')
         self.call(*opts, '--language', '../bad', rc=2)
-        self.call(*opts, '--language', 'ko', '--language', 'ja', '--language', 'ko')
-        self.assertEqual(self.check()['languages'], ['zh-CN', 'en', 'ko', 'ja'])
+        self.call(*opts, '--language', 'ko', '--language', 'ja', '--language', 'en', '--language', 'ko')
+        self.assertEqual(self.check()['languages'], [*default, 'ko', 'ja'])
         self.config(languages=['fr'])
         self.assertEqual(self.check()['languages'], ['fr'])
 

@@ -76,8 +76,9 @@ For an approved commit, [reviewing the diff](https://git-scm.com/docs/git-diff),
 
 ## Documentation and demos
 
-New project guides default to Simplified Chinese and English. Repeat `--language` during setup to add more languages. Existing languages and links stay in place. The agent translates the text and the script records the language choices. Syncing specific files leaves other documents unchanged.
+New projects use an English README by default and list English before Simplified Chinese. Repeat `--language` during setup to add more languages. Existing languages and links stay in place. The agent translates the text and the script records the language choices. Syncing specific files leaves other documents unchanged.
 
+- The [repository description review](skills/github-publish/references/showcase.md#仓库简介检查) checks whether the About text alone explains what the project does and what users get. The agent compares it with each README and the current features to flag outdated or overstated claims.
 - [Choose sections](skills/github-publish/references/showcase.md#按项目选择首页栏目) to fit the project. Combine, reorder or omit them as needed. For a small tool, a single command and its output can double as the quick start and example. You can also request a review or rewrite of just one section.
 - The [project overview](skills/github-publish/references/showcase.md#仓库首页) can include a quick start, an example and a verified [live demo](skills/github-publish/references/showcase.md#在线体验). Building or deploying a demo site requires permission.
 - [Local checks](skills/github-publish/references/local.md#首页自动回归检查) block empty READMEs and links that clearly point to missing local guides or images in a complete commit. The agent also checks commands, translations and results.
